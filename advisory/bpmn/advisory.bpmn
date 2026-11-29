@@ -1,16 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Advisory" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.31.1">
-  <bpmn:message id="Message_AdviceRequest" name="Advice request" />
-  <bpmn:message id="Message_Declined" name="Decline / referral" />
-  <bpmn:message id="Message_ScopeProposal" name="Scope &amp; deadline proposal" />
-  <bpmn:message id="Message_ScopeConfirmed" name="Scope &amp; deadline confirmation" />
-  <bpmn:message id="Message_Advice" name="Advice" />
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Advisory" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.31.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:message id="Message_AdviceRequest" name="msg_advice_request" />
+  <bpmn:message id="Message_Declined" name="Decline / referral">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=requestId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_ScopeProposal" name="Scope &amp; deadline proposal">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=requestId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_ScopeConfirmed" name="msg_scope_confirmed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=requestId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_Advice" name="Advice">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=requestId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
   <bpmn:message id="Message_Klimastatus" name="Klimastatus report" />
   <bpmn:dataStore id="DataStore_Knowledge" name="Climate knowledge base" />
   <bpmn:dataStore id="DataStore_Observations" name="Observations &amp; model output" />
   <bpmn:collaboration id="Collaboration_Advisory">
     <bpmn:participant id="Participant_Government" name="Government (ministries &amp; authorities)" processRef="Process_Government" />
-    <bpmn:participant id="Participant_DMI" name="DMI – National Centre for Climate Research (NCKF)" processRef="Process_Advisory" />
+    <bpmn:participant id="Participant_DMI" name="DMI – National Centre for Climate Research (NCKF)" processRef="Process_advisory" />
     <bpmn:participant id="Participant_Audience" name="Policymakers, researchers &amp; public" />
     <bpmn:messageFlow id="MessageFlow_Request" name="Advice request" sourceRef="Activity_RequestAdvice" targetRef="Event_RequestReceived" />
     <bpmn:messageFlow id="MessageFlow_Declined" name="Decline / referral" sourceRef="Event_RequestDeclined" targetRef="Event_DeclinedReceived" />
@@ -68,7 +84,7 @@
     <bpmn:sequenceFlow id="Flow_G8" sourceRef="Event_AdviceReceived" targetRef="Event_DecisionBasis" />
   </bpmn:process>
   <!-- DMI / NCKF -->
-  <bpmn:process id="Process_Advisory" isExecutable="false">
+  <bpmn:process id="Process_advisory" name="Advisory" isExecutable="true">
     <bpmn:laneSet id="LaneSet_DMI">
       <bpmn:lane id="Lane_Advisory" name="Advisory">
         <bpmn:flowNodeRef>Event_RequestReceived</bpmn:flowNodeRef>
@@ -104,20 +120,29 @@
       <bpmn:outgoing>Flow_D1</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_RequestReceived" messageRef="Message_AdviceRequest" />
     </bpmn:startEvent>
-    <bpmn:task id="Activity_AssessRequest" name="Assess request">
+    <bpmn:serviceTask id="Activity_AssessRequest" name="Assess request">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="assess-request" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D1</bpmn:incoming>
       <bpmn:outgoing>Flow_D2</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_Mandate" name="Within DMI's mandate?">
       <bpmn:incoming>Flow_D2</bpmn:incoming>
       <bpmn:outgoing>Flow_D3</bpmn:outgoing>
       <bpmn:outgoing>Flow_D4</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="Event_RequestDeclined" name="Request declined / referred">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="decline-request" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D3</bpmn:incoming>
       <bpmn:messageEventDefinition id="MessageEventDefinition_RequestDeclined" messageRef="Message_Declined" />
     </bpmn:endEvent>
     <bpmn:sendTask id="Activity_ProposeScope" name="Propose scope and deadline" messageRef="Message_ScopeProposal">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="propose-scope" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D4</bpmn:incoming>
       <bpmn:outgoing>Flow_D5</bpmn:outgoing>
     </bpmn:sendTask>
@@ -131,7 +156,10 @@
       <bpmn:outgoing>Flow_D7</bpmn:outgoing>
       <bpmn:outgoing>Flow_D8</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="Activity_TargetedAnalysis" name="Perform targeted analysis">
+    <bpmn:serviceTask id="Activity_TargetedAnalysis" name="Perform targeted analysis">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="targeted-analysis" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D8</bpmn:incoming>
       <bpmn:outgoing>Flow_D9</bpmn:outgoing>
       <bpmn:property id="Property_TargetedAnalysis" name="__targetRef_placeholder" />
@@ -143,15 +171,20 @@
         <bpmn:sourceRef>DataStoreReference_ObsAnalysis</bpmn:sourceRef>
         <bpmn:targetRef>Property_TargetedAnalysis</bpmn:targetRef>
       </bpmn:dataInputAssociation>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:boundaryEvent id="Event_DeadlineReached" name="Deadline reached" attachedToRef="Activity_TargetedAnalysis">
       <bpmn:outgoing>Flow_D10</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="TimerEventDefinition_Deadline" />
+      <bpmn:timerEventDefinition id="TimerEventDefinition_Deadline">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">=deadline</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
-    <bpmn:task id="Activity_SummarisePreliminary" name="Summarise preliminary results">
+    <bpmn:serviceTask id="Activity_SummarisePreliminary" name="Summarise preliminary results">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="summarise-preliminary" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D10</bpmn:incoming>
       <bpmn:outgoing>Flow_D11</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_AnalysisMerge">
       <bpmn:incoming>Flow_D9</bpmn:incoming>
       <bpmn:incoming>Flow_D11</bpmn:incoming>
@@ -163,7 +196,10 @@
       <bpmn:incoming>Flow_D17</bpmn:incoming>
       <bpmn:outgoing>Flow_D13</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="Activity_PrepareAdvice" name="Prepare advice">
+    <bpmn:serviceTask id="Activity_PrepareAdvice" name="Prepare advice">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="prepare-advice" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D13</bpmn:incoming>
       <bpmn:outgoing>Flow_D14</bpmn:outgoing>
       <bpmn:property id="Property_PrepareAdvice" name="__targetRef_placeholder" />
@@ -171,28 +207,42 @@
         <bpmn:sourceRef>DataStoreReference_KnowledgeAdvice</bpmn:sourceRef>
         <bpmn:targetRef>Property_PrepareAdvice</bpmn:targetRef>
       </bpmn:dataInputAssociation>
-    </bpmn:task>
-    <bpmn:task id="Activity_QualityCheck" name="Quality-check and sign off">
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_QualityCheck" name="Quality-check and sign off">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="quality-check" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D14</bpmn:incoming>
       <bpmn:outgoing>Flow_D15</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_Approved" name="Approved?">
       <bpmn:incoming>Flow_D15</bpmn:incoming>
       <bpmn:outgoing>Flow_D16</bpmn:outgoing>
       <bpmn:outgoing>Flow_D17</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="Event_AdviceSent" name="Advice sent">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="send-advice" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_D16</bpmn:incoming>
       <bpmn:messageEventDefinition id="MessageEventDefinition_AdviceSent" messageRef="Message_Advice" />
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_D1" sourceRef="Event_RequestReceived" targetRef="Activity_AssessRequest" />
     <bpmn:sequenceFlow id="Flow_D2" sourceRef="Activity_AssessRequest" targetRef="Gateway_Mandate" />
-    <bpmn:sequenceFlow id="Flow_D3" name="No" sourceRef="Gateway_Mandate" targetRef="Event_RequestDeclined" />
-    <bpmn:sequenceFlow id="Flow_D4" name="Yes" sourceRef="Gateway_Mandate" targetRef="Activity_ProposeScope" />
+    <bpmn:sequenceFlow id="Flow_D3" name="No" sourceRef="Gateway_Mandate" targetRef="Event_RequestDeclined">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(withinMandate)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_D4" name="Yes" sourceRef="Gateway_Mandate" targetRef="Activity_ProposeScope">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=withinMandate</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_D5" sourceRef="Activity_ProposeScope" targetRef="Event_ScopeConfirmed" />
     <bpmn:sequenceFlow id="Flow_D6" sourceRef="Event_ScopeConfirmed" targetRef="Gateway_Knowledge" />
-    <bpmn:sequenceFlow id="Flow_D7" name="Yes" sourceRef="Gateway_Knowledge" targetRef="Gateway_AdviceMerge" />
-    <bpmn:sequenceFlow id="Flow_D8" name="No" sourceRef="Gateway_Knowledge" targetRef="Activity_TargetedAnalysis" />
+    <bpmn:sequenceFlow id="Flow_D7" name="Yes" sourceRef="Gateway_Knowledge" targetRef="Gateway_AdviceMerge">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=knowledgeSufficient</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_D8" name="No" sourceRef="Gateway_Knowledge" targetRef="Activity_TargetedAnalysis">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(knowledgeSufficient)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_D9" sourceRef="Activity_TargetedAnalysis" targetRef="Gateway_AnalysisMerge" />
     <bpmn:sequenceFlow id="Flow_D10" sourceRef="Event_DeadlineReached" targetRef="Activity_SummarisePreliminary" />
     <bpmn:sequenceFlow id="Flow_D11" sourceRef="Activity_SummarisePreliminary" targetRef="Gateway_AnalysisMerge" />
@@ -200,16 +250,23 @@
     <bpmn:sequenceFlow id="Flow_D13" sourceRef="Gateway_AdviceMerge" targetRef="Activity_PrepareAdvice" />
     <bpmn:sequenceFlow id="Flow_D14" sourceRef="Activity_PrepareAdvice" targetRef="Activity_QualityCheck" />
     <bpmn:sequenceFlow id="Flow_D15" sourceRef="Activity_QualityCheck" targetRef="Gateway_Approved" />
-    <bpmn:sequenceFlow id="Flow_D16" name="Yes" sourceRef="Gateway_Approved" targetRef="Event_AdviceSent" />
-    <bpmn:sequenceFlow id="Flow_D17" name="No (rework)" sourceRef="Gateway_Approved" targetRef="Gateway_AdviceMerge" />
+    <bpmn:sequenceFlow id="Flow_D16" name="Yes" sourceRef="Gateway_Approved" targetRef="Event_AdviceSent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=approved</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_D17" name="No (rework)" sourceRef="Gateway_Approved" targetRef="Gateway_AdviceMerge">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(approved)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <!-- Yearly Klimastatus (NCKF) -->
     <bpmn:startEvent id="Event_YearlyCycle" name="Yearly Klimastatus cycle">
       <bpmn:outgoing>Flow_K1</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_Yearly">
-        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1Y</bpmn:timeCycle>
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R3/PT2M</bpmn:timeCycle>
       </bpmn:timerEventDefinition>
     </bpmn:startEvent>
-    <bpmn:task id="Activity_CompileKlimastatus" name="Compile Klimastatus report">
+    <bpmn:serviceTask id="Activity_CompileKlimastatus" name="Compile Klimastatus report">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="compile-klimastatus" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_K1</bpmn:incoming>
       <bpmn:outgoing>Flow_K2</bpmn:outgoing>
       <bpmn:property id="Property_CompileKlimastatus" name="__targetRef_placeholder" />
@@ -221,8 +278,11 @@
         <bpmn:sourceRef>DataStoreReference_KnowledgeKlimastatus</bpmn:sourceRef>
         <bpmn:targetRef>Property_CompileKlimastatus</bpmn:targetRef>
       </bpmn:dataInputAssociation>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:endEvent id="Event_KlimastatusPublished" name="Klimastatus published">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="publish-klimastatus" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_K2</bpmn:incoming>
       <bpmn:messageEventDefinition id="MessageEventDefinition_Klimastatus" messageRef="Message_Klimastatus" />
     </bpmn:endEvent>

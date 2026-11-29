@@ -1,0 +1,405 @@
+[
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Advice request received",
+    "timestamp": "2026-11-29T16:49:26.831851+00:00",
+    "role": "Advisory",
+    "payload": {
+      "requestId": "REQ-001",
+      "requester": "Ministry of Climate, Energy and Utilities",
+      "topic": "sea_level_rise",
+      "question": "What should we expect for sea level rise?",
+      "deadline": "PT60S",
+      "analysisSeconds": 3,
+      "revision": 0
+    }
+  },
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Assess request",
+    "timestamp": "2026-11-29T16:49:27.102893+00:00",
+    "role": "Advisory",
+    "payload": {
+      "withinMandate": true,
+      "knowledgeSufficient": true
+    }
+  },
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Propose scope and deadline",
+    "timestamp": "2026-11-29T16:49:27.339638+00:00",
+    "role": "Advisory",
+    "payload": {
+      "scope": "Climate-science advice on sea level rise",
+      "deadline": "PT60S"
+    }
+  },
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Scope & deadline confirmed",
+    "timestamp": "2026-11-29T16:49:31.053404+00:00",
+    "role": "Advisory",
+    "payload": {}
+  },
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Prepare advice",
+    "timestamp": "2026-11-29T16:49:31.126836+00:00",
+    "role": "Advisory",
+    "payload": {
+      "revision": 1,
+      "basis": "Klimaatlas sea-level projections and IPCC AR6",
+      "uncertaintyCaveats": false
+    }
+  },
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Quality-check and sign off",
+    "timestamp": "2026-11-29T16:49:31.161475+00:00",
+    "role": "Advisory",
+    "payload": {
+      "approved": true,
+      "reason": ""
+    }
+  },
+  {
+    "case_id": "REQ-001",
+    "process": "advisory",
+    "event": "Advice sent",
+    "timestamp": "2026-11-29T16:49:31.206847+00:00",
+    "role": "Advisory",
+    "payload": {
+      "to": "Ministry of Climate, Energy and Utilities",
+      "advice": "Advice on sea level rise based on Klimaatlas sea-level projections and IPCC AR6"
+    }
+  },
+  {
+    "case_id": "REQ-002",
+    "process": "advisory",
+    "event": "Advice request received",
+    "timestamp": "2026-11-29T16:49:35.072754+00:00",
+    "role": "Advisory",
+    "payload": {
+      "requestId": "REQ-002",
+      "requester": "Ministry of Climate, Energy and Utilities",
+      "topic": "energy_prices",
+      "question": "What should we expect for energy prices?",
+      "deadline": "PT60S",
+      "analysisSeconds": 3,
+      "revision": 0
+    }
+  },
+  {
+    "case_id": "REQ-002",
+    "process": "advisory",
+    "event": "Assess request",
+    "timestamp": "2026-11-29T16:49:35.107769+00:00",
+    "role": "Advisory",
+    "payload": {
+      "withinMandate": false,
+      "knowledgeSufficient": false
+    }
+  },
+  {
+    "case_id": "REQ-002",
+    "process": "advisory",
+    "event": "Request declined / referred",
+    "timestamp": "2026-11-29T16:49:35.153516+00:00",
+    "role": "Advisory",
+    "payload": {
+      "to": "Ministry of Climate, Energy and Utilities",
+      "reason": "'energy prices' is outside DMI's climate-science mandate"
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Advice request received",
+    "timestamp": "2026-11-29T16:49:39.121106+00:00",
+    "role": "Advisory",
+    "payload": {
+      "requestId": "REQ-003",
+      "requester": "Ministry of Climate, Energy and Utilities",
+      "topic": "urban_heat",
+      "question": "What should we expect for urban heat?",
+      "deadline": "PT60S",
+      "analysisSeconds": 3,
+      "revision": 0
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Assess request",
+    "timestamp": "2026-11-29T16:49:39.192948+00:00",
+    "role": "Advisory",
+    "payload": {
+      "withinMandate": true,
+      "knowledgeSufficient": false
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Propose scope and deadline",
+    "timestamp": "2026-11-29T16:49:39.256597+00:00",
+    "role": "Advisory",
+    "payload": {
+      "scope": "Climate-science advice on urban heat",
+      "deadline": "PT60S"
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Scope & deadline confirmed",
+    "timestamp": "2026-11-29T16:49:43.160696+00:00",
+    "role": "Advisory",
+    "payload": {}
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Perform targeted analysis",
+    "timestamp": "2026-11-29T16:49:46.252460+00:00",
+    "role": "Research",
+    "payload": {
+      "analysisStatus": "complete",
+      "durationSeconds": 3
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Prepare advice",
+    "timestamp": "2026-11-29T16:49:46.369855+00:00",
+    "role": "Advisory",
+    "payload": {
+      "revision": 1,
+      "basis": "complete targeted analysis",
+      "uncertaintyCaveats": false
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Quality-check and sign off",
+    "timestamp": "2026-11-29T16:49:46.389602+00:00",
+    "role": "Advisory",
+    "payload": {
+      "approved": true,
+      "reason": ""
+    }
+  },
+  {
+    "case_id": "REQ-003",
+    "process": "advisory",
+    "event": "Advice sent",
+    "timestamp": "2026-11-29T16:49:46.418565+00:00",
+    "role": "Advisory",
+    "payload": {
+      "to": "Ministry of Climate, Energy and Utilities",
+      "advice": "Advice on urban heat based on complete targeted analysis"
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Advice request received",
+    "timestamp": "2026-11-29T16:49:51.211446+00:00",
+    "role": "Advisory",
+    "payload": {
+      "requestId": "REQ-004",
+      "requester": "Ministry of Climate, Energy and Utilities",
+      "topic": "urban_heat",
+      "question": "What should we expect for urban heat?",
+      "deadline": "PT10S",
+      "analysisSeconds": 30,
+      "revision": 0
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Assess request",
+    "timestamp": "2026-11-29T16:49:51.242800+00:00",
+    "role": "Advisory",
+    "payload": {
+      "withinMandate": true,
+      "knowledgeSufficient": false
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Propose scope and deadline",
+    "timestamp": "2026-11-29T16:49:51.265398+00:00",
+    "role": "Advisory",
+    "payload": {
+      "scope": "Climate-science advice on urban heat",
+      "deadline": "PT10S"
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Scope & deadline confirmed",
+    "timestamp": "2026-11-29T16:49:55.225779+00:00",
+    "role": "Advisory",
+    "payload": {}
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Summarise preliminary results",
+    "timestamp": "2026-11-29T16:50:05.602180+00:00",
+    "role": "Research",
+    "payload": {
+      "analysisStatus": "preliminary",
+      "reason": "Deadline PT10S reached"
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Prepare advice",
+    "timestamp": "2026-11-29T16:50:05.668814+00:00",
+    "role": "Advisory",
+    "payload": {
+      "revision": 1,
+      "basis": "preliminary targeted analysis",
+      "uncertaintyCaveats": false
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Quality-check and sign off",
+    "timestamp": "2026-11-29T16:50:05.755094+00:00",
+    "role": "Advisory",
+    "payload": {
+      "approved": false,
+      "reason": "Advice on preliminary results needs uncertainty caveats"
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Prepare advice",
+    "timestamp": "2026-11-29T16:50:05.786969+00:00",
+    "role": "Advisory",
+    "payload": {
+      "revision": 2,
+      "basis": "preliminary targeted analysis",
+      "uncertaintyCaveats": true
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Quality-check and sign off",
+    "timestamp": "2026-11-29T16:50:05.876090+00:00",
+    "role": "Advisory",
+    "payload": {
+      "approved": true,
+      "reason": ""
+    }
+  },
+  {
+    "case_id": "REQ-004",
+    "process": "advisory",
+    "event": "Advice sent",
+    "timestamp": "2026-11-29T16:50:05.909576+00:00",
+    "role": "Advisory",
+    "payload": {
+      "to": "Ministry of Climate, Energy and Utilities",
+      "advice": "Advice on urban heat based on preliminary targeted analysis (preliminary, with uncertainty caveats)"
+    }
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Advice request received",
+    "timestamp": "2026-11-29T16:50:21.327170+00:00",
+    "role": "Advisory",
+    "payload": {
+      "requestId": "REQ-005",
+      "requester": "Ministry of Climate, Energy and Utilities",
+      "topic": "urban_heat",
+      "question": "What should we expect for urban heat?",
+      "deadline": "PT60S",
+      "analysisSeconds": 3,
+      "revision": 0
+    }
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Assess request",
+    "timestamp": "2026-11-29T16:50:21.394923+00:00",
+    "role": "Advisory",
+    "payload": {
+      "withinMandate": true,
+      "knowledgeSufficient": true
+    }
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Propose scope and deadline",
+    "timestamp": "2026-11-29T16:50:21.445850+00:00",
+    "role": "Advisory",
+    "payload": {
+      "scope": "Climate-science advice on urban heat",
+      "deadline": "PT60S"
+    }
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Scope & deadline confirmed",
+    "timestamp": "2026-11-29T16:50:25.359194+00:00",
+    "role": "Advisory",
+    "payload": {}
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Prepare advice",
+    "timestamp": "2026-11-29T16:50:25.399622+00:00",
+    "role": "Advisory",
+    "payload": {
+      "revision": 1,
+      "basis": "Published NCKF paper: Recurring knowledge gap in advice requests",
+      "uncertaintyCaveats": false
+    }
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Quality-check and sign off",
+    "timestamp": "2026-11-29T16:50:25.423909+00:00",
+    "role": "Advisory",
+    "payload": {
+      "approved": true,
+      "reason": ""
+    }
+  },
+  {
+    "case_id": "REQ-005",
+    "process": "advisory",
+    "event": "Advice sent",
+    "timestamp": "2026-11-29T16:50:25.442554+00:00",
+    "role": "Advisory",
+    "payload": {
+      "to": "Ministry of Climate, Energy and Utilities",
+      "advice": "Advice on urban heat based on Published NCKF paper: Recurring knowledge gap in advice requests"
+    }
+  }
+]

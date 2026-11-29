@@ -8,6 +8,9 @@
 # Log file
 *.log
 
+#XES files
+*.xes
+
 # BlueJ files
 *.ctxt
 

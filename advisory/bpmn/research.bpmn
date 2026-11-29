@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Research" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.31.1">
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Research" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.31.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
   <bpmn:message id="Message_Manuscript" name="Manuscript" />
-  <bpmn:message id="Message_ReviewDecision" name="Review decision" />
+  <bpmn:message id="Message_ReviewDecision" name="msg_review_decision">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=projectId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
   <bpmn:dataStore id="DataStore_Observations" name="Observations &amp; model output" />
   <bpmn:dataStore id="DataStore_Knowledge" name="Climate knowledge base" />
   <bpmn:collaboration id="Collaboration_Research">
     <bpmn:participant id="Participant_Journal" name="Scientific journal (peer review)" />
-    <bpmn:participant id="Participant_DMI" name="DMI – NCKF" processRef="Process_Research" />
+    <bpmn:participant id="Participant_DMI" name="DMI – NCKF" processRef="Process_research" />
     <bpmn:messageFlow id="MessageFlow_Manuscript" name="Manuscript" sourceRef="Activity_SubmitManuscript" targetRef="Participant_Journal" />
     <bpmn:messageFlow id="MessageFlow_Decision" name="Review decision" sourceRef="Participant_Journal" targetRef="Event_DecisionReceived" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_Research" isExecutable="false">
+  <bpmn:process id="Process_research" name="Research" isExecutable="true">
     <bpmn:dataStoreReference id="DataStoreReference_Obs" name="Observations &amp; model output" dataStoreRef="DataStore_Observations" />
     <bpmn:dataStoreReference id="DataStoreReference_Knowledge" name="Climate knowledge base" dataStoreRef="DataStore_Knowledge" />
     <bpmn:startEvent id="Event_ProjectFunded" name="Research project funded (Finance Act / grants)">
       <bpmn:outgoing>Flow_R1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Activity_ConductResearch" name="Conduct scientific research">
+    <bpmn:serviceTask id="Activity_ConductResearch" name="Conduct scientific research">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="conduct-research" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_R1</bpmn:incoming>
       <bpmn:outgoing>Flow_R2</bpmn:outgoing>
       <bpmn:property id="Property_ConductResearch" name="__targetRef_placeholder" />
@@ -24,8 +31,11 @@
         <bpmn:sourceRef>DataStoreReference_Obs</bpmn:sourceRef>
         <bpmn:targetRef>Property_ConductResearch</bpmn:targetRef>
       </bpmn:dataInputAssociation>
-    </bpmn:task>
-    <bpmn:task id="Activity_ForecastTrends" name="Forecast climate trends">
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_ForecastTrends" name="Forecast climate trends">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="forecast-climate-trends" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_R2</bpmn:incoming>
       <bpmn:outgoing>Flow_R3</bpmn:outgoing>
       <bpmn:property id="Property_ForecastTrends" name="__targetRef_placeholder" />
@@ -33,17 +43,23 @@
         <bpmn:sourceRef>DataStoreReference_Obs</bpmn:sourceRef>
         <bpmn:targetRef>Property_ForecastTrends</bpmn:targetRef>
       </bpmn:dataInputAssociation>
-    </bpmn:task>
-    <bpmn:task id="Activity_WriteManuscript" name="Write manuscript">
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_WriteManuscript" name="Write manuscript">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="write-manuscript" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_R3</bpmn:incoming>
       <bpmn:outgoing>Flow_R4</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_SubmitMerge">
       <bpmn:incoming>Flow_R4</bpmn:incoming>
       <bpmn:incoming>Flow_R10</bpmn:incoming>
       <bpmn:outgoing>Flow_R5</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:sendTask id="Activity_SubmitManuscript" name="Submit manuscript to journal" messageRef="Message_Manuscript">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="submit-manuscript" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_R5</bpmn:incoming>
       <bpmn:outgoing>Flow_R6</bpmn:outgoing>
     </bpmn:sendTask>
@@ -57,17 +73,23 @@
       <bpmn:outgoing>Flow_R8</bpmn:outgoing>
       <bpmn:outgoing>Flow_R9</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="Activity_Revise" name="Revise manuscript or choose new journal">
+    <bpmn:serviceTask id="Activity_Revise" name="Revise manuscript or choose new journal">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="revise-manuscript" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_R9</bpmn:incoming>
       <bpmn:outgoing>Flow_R10</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="Activity_AddToKnowledge" name="Add published paper to knowledge base">
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_AddToKnowledge" name="Add published paper to knowledge base">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="add-to-knowledge-base" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_R8</bpmn:incoming>
       <bpmn:outgoing>Flow_R11</bpmn:outgoing>
       <bpmn:dataOutputAssociation id="DataOutputAssociation_Knowledge">
         <bpmn:targetRef>DataStoreReference_Knowledge</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:endEvent id="Event_ResultsAvailable" name="Results available for advisory">
       <bpmn:incoming>Flow_R11</bpmn:incoming>
     </bpmn:endEvent>
@@ -78,8 +100,12 @@
     <bpmn:sequenceFlow id="Flow_R5" sourceRef="Gateway_SubmitMerge" targetRef="Activity_SubmitManuscript" />
     <bpmn:sequenceFlow id="Flow_R6" sourceRef="Activity_SubmitManuscript" targetRef="Event_DecisionReceived" />
     <bpmn:sequenceFlow id="Flow_R7" sourceRef="Event_DecisionReceived" targetRef="Gateway_Decision" />
-    <bpmn:sequenceFlow id="Flow_R8" name="Accepted" sourceRef="Gateway_Decision" targetRef="Activity_AddToKnowledge" />
-    <bpmn:sequenceFlow id="Flow_R9" name="Revise / rejected" sourceRef="Gateway_Decision" targetRef="Activity_Revise" />
+    <bpmn:sequenceFlow id="Flow_R8" name="Accepted" sourceRef="Gateway_Decision" targetRef="Activity_AddToKnowledge">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=decision = &#34;accepted&#34;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_R9" name="Revise / rejected" sourceRef="Gateway_Decision" targetRef="Activity_Revise">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=decision != &#34;accepted&#34;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_R10" sourceRef="Activity_Revise" targetRef="Gateway_SubmitMerge" />
     <bpmn:sequenceFlow id="Flow_R11" sourceRef="Activity_AddToKnowledge" targetRef="Event_ResultsAvailable" />
   </bpmn:process>

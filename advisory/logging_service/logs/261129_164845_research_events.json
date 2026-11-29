@@ -1,0 +1,108 @@
+[
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Research project funded",
+    "timestamp": "2026-11-29T16:50:05.658533+00:00",
+    "role": "Research",
+    "payload": {
+      "projectId": "urban_heat",
+      "topic": "urban_heat",
+      "title": "Recurring knowledge gap in advice requests",
+      "submissions": 0
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Conduct scientific research",
+    "timestamp": "2026-11-29T16:50:05.755668+00:00",
+    "role": "Research",
+    "payload": {}
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Forecast climate trends",
+    "timestamp": "2026-11-29T16:50:05.788534+00:00",
+    "role": "Research",
+    "payload": {}
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Write manuscript",
+    "timestamp": "2026-11-29T16:50:05.832631+00:00",
+    "role": "Research",
+    "payload": {
+      "title": "Recurring knowledge gap in advice requests"
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Submit manuscript to journal",
+    "timestamp": "2026-11-29T16:50:05.879630+00:00",
+    "role": "Research",
+    "payload": {
+      "submission": 1
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Review decision received",
+    "timestamp": "2026-11-29T16:50:11.280153+00:00",
+    "role": "Research",
+    "payload": {
+      "decision": "revise"
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Revise manuscript or choose new journal",
+    "timestamp": "2026-11-29T16:50:11.357243+00:00",
+    "role": "Research",
+    "payload": {
+      "decision": "revise",
+      "action": "revise and resubmit"
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Submit manuscript to journal",
+    "timestamp": "2026-11-29T16:50:11.434358+00:00",
+    "role": "Research",
+    "payload": {
+      "submission": 2
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Review decision received",
+    "timestamp": "2026-11-29T16:50:16.292908+00:00",
+    "role": "Research",
+    "payload": {
+      "decision": "accepted"
+    }
+  },
+  {
+    "case_id": "urban_heat",
+    "process": "research",
+    "event": "Add published paper to knowledge base",
+    "timestamp": "2026-11-29T16:50:16.325319+00:00",
+    "role": "Research",
+    "payload": {
+      "knowledgeBaseTopics": [
+        "extreme_rain",
+        "sea_level_rise",
+        "storm_surge",
+        "temperature",
+        "urban_heat"
+      ]
+    }
+  }
+]

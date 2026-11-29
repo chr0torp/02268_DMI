@@ -1,0 +1,83 @@
+[
+  {
+    "case_id": "KS-2251799813685903",
+    "process": "klimastatus",
+    "event": "Compile Klimastatus report",
+    "timestamp": "2026-11-29T16:51:13.924928+00:00",
+    "role": "Research",
+    "payload": {
+      "year": 2026,
+      "topicsCovered": [
+        "extreme_rain",
+        "sea_level_rise",
+        "storm_surge",
+        "temperature",
+        "urban_heat"
+      ]
+    }
+  },
+  {
+    "case_id": "KS-2251799813685903",
+    "process": "klimastatus",
+    "event": "Klimastatus published",
+    "timestamp": "2026-11-29T16:51:13.988626+00:00",
+    "role": "Research",
+    "payload": {
+      "report": "Klimastatus 2026"
+    }
+  },
+  {
+    "case_id": "KS-2251799813686115",
+    "process": "klimastatus",
+    "event": "Compile Klimastatus report",
+    "timestamp": "2026-11-29T16:53:13.457829+00:00",
+    "role": "Research",
+    "payload": {
+      "year": 2026,
+      "topicsCovered": [
+        "extreme_rain",
+        "sea_level_rise",
+        "storm_surge",
+        "temperature",
+        "urban_heat"
+      ]
+    }
+  },
+  {
+    "case_id": "KS-2251799813686115",
+    "process": "klimastatus",
+    "event": "Klimastatus published",
+    "timestamp": "2026-11-29T16:53:13.542342+00:00",
+    "role": "Research",
+    "payload": {
+      "report": "Klimastatus 2026"
+    }
+  },
+  {
+    "case_id": "KS-2251799813686270",
+    "process": "klimastatus",
+    "event": "Compile Klimastatus report",
+    "timestamp": "2026-11-29T17:02:25.668453+00:00",
+    "role": "Research",
+    "payload": {
+      "year": 2026,
+      "topicsCovered": [
+        "extreme_rain",
+        "sea_level_rise",
+        "storm_surge",
+        "temperature",
+        "urban_heat"
+      ]
+    }
+  },
+  {
+    "case_id": "KS-2251799813686270",
+    "process": "klimastatus",
+    "event": "Klimastatus published",
+    "timestamp": "2026-11-29T17:02:25.744678+00:00",
+    "role": "Research",
+    "payload": {
+      "report": "Klimastatus 2026"
+    }
+  }
+]

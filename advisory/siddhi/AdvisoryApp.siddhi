@@ -1,0 +1,241 @@
+@App:name("AdvisoryApp")
+
+/* -----------------------------
+   INPUT STREAMS
+   ----------------------------- */
+
+/* Ministries and the journal (played by event_streams/send_requests.py), e.g.
+   {"action": "RequestAdvice", "requestId": "REQ-001", "topic": "sea_level_rise", "deadline": "PT60S"}
+   {"action": "ConfirmScope", "requestId": "REQ-001"}
+   {"action": "StartResearch", "projectId": "RP-001", "topic": "urban_heat", "title": "..."}
+   {"action": "ReviewDecision", "projectId": "RP-001", "decision": "accepted"} */
+@source(
+    type='http',
+    receiver.url="http://0.0.0.0:7071/advisory",
+    @map(type='json', fail.on.missing.attribute='false')
+)
+define stream InputStream(
+    action string,
+    requestId string,
+    projectId string,
+    requester string,
+    topic string,
+    question string,
+    deadline string,
+    analysisSeconds int,
+    decision string,
+    title string
+);
+
+/* The communication service reports every step the processes take */
+@source(
+    type='http',
+    receiver.url="http://0.0.0.0:7072/middleman",
+    @map(type='json')
+)
+define stream MiddlemanStream(
+    id string,
+    process string,
+    event string,
+    topic string,
+    timestamp string,
+    role string,
+    payload string,
+    error string
+);
+
+
+/* -----------------------------
+   TABLES
+   ----------------------------- */
+
+/* Advice requests that are still open, and where they are */
+@primaryKey('requestId')
+define table OpenRequests(requestId string, status string);
+
+/* Research projects that are still running, and where they are */
+@primaryKey('projectId')
+define table OpenProjects(projectId string, topic string, status string);
+
+
+/* -----------------------------
+   CAMUNDA COMMAND OUTPUTS
+   ----------------------------- */
+
+@sink(type='http', publisher.url='http://communication:5001/advice_request', method='POST', @map(type='json'))
+define stream AdviceRequestOut(requestId string, requester string, topic string, question string, deadline string, analysisSeconds int);
+
+@sink(type='http', publisher.url='http://communication:5001/scope_confirmed', method='POST', @map(type='json'))
+define stream ScopeConfirmedOut(requestId string);
+
+@sink(type='http', publisher.url='http://communication:5001/research_project', method='POST', @map(type='json'))
+define stream ResearchProjectOut(projectId string, topic string, title string);
+
+@sink(type='http', publisher.url='http://communication:5001/review_decision', method='POST', @map(type='json'))
+define stream ReviewDecisionOut(projectId string, decision string);
+
+define stream AdviceRequestStream(requestId string, requester string, topic string, question string, deadline string, analysisSeconds int);
+define stream ConfirmStream(requestId string);
+define stream ResearchStartStream(projectId string, topic string, title string);
+define stream ReviewStream(projectId string, decision string);
+define stream KnowledgeGapStream(topic string);
+define stream RecurringGapStream(topic string, gaps long);
+
+
+/* -----------------------------
+   LOGGER OUTPUT
+   ----------------------------- */
+
+@sink(type='http', publisher.url='http://logging-service:5010/log', method='POST', @map(type='json'))
+define stream Logging(id string, process string, event string, timestamp string, role string, payload string);
+
+/* Rejected commands are printed in the siddhi runtime logs, NOT written to the XES log */
+@sink(type='log', prefix='ADVISORY PROBLEM')
+define stream ProblemLog(id string, event string, error string);
+
+
+/* -----------------------------
+   ADVICE REQUESTS
+   ----------------------------- */
+
+from InputStream[action == "RequestAdvice" and not(requestId is null)]
+select requestId, requester, topic, question, deadline, analysisSeconds
+insert into AdviceRequestStream;
+
+/* A new request starts Process_advisory */
+from AdviceRequestStream[not((requestId == OpenRequests.requestId) in OpenRequests)]
+select requestId, requester, topic, question, deadline, analysisSeconds
+insert into AdviceRequestOut;
+
+from AdviceRequestStream[(requestId == OpenRequests.requestId) in OpenRequests]
+select requestId as id, "RequestAdvice" as event, "A request with this id is already open" as error
+insert into ProblemLog;
+
+/* Update OpenRequests AFTER routing */
+from AdviceRequestStream[not((requestId == OpenRequests.requestId) in OpenRequests)]
+select requestId, "Received" as status
+update or insert into OpenRequests
+    set OpenRequests.status = status
+    on OpenRequests.requestId == requestId;
+
+/* The ministry can only confirm a scope that DMI has actually proposed */
+from InputStream[action == "ConfirmScope" and not(requestId is null)]
+select requestId
+insert into ConfirmStream;
+
+from ConfirmStream[(OpenRequests.requestId == requestId and OpenRequests.status == "AwaitingConfirmation") in OpenRequests]
+select requestId
+insert into ScopeConfirmedOut;
+
+from ConfirmStream[not((OpenRequests.requestId == requestId and OpenRequests.status == "AwaitingConfirmation") in OpenRequests)]
+select requestId as id, "ConfirmScope" as event, "No scope proposal is waiting for confirmation" as error
+insert into ProblemLog;
+
+from ConfirmStream[(OpenRequests.requestId == requestId and OpenRequests.status == "AwaitingConfirmation") in OpenRequests]
+select requestId, "Confirmed" as status
+update or insert into OpenRequests
+    set OpenRequests.status = status
+    on OpenRequests.requestId == requestId;
+
+
+/* -----------------------------
+   RESEARCH PROJECTS
+   ----------------------------- */
+
+from InputStream[action == "StartResearch" and not(projectId is null)]
+select projectId, topic, title
+insert into ResearchStartStream;
+
+/* CEP rule: the same knowledge gap twice within an hour -> start a research project on it.
+   A knowledge gap = an advice request that needed a targeted analysis (finished or cut short). */
+from MiddlemanStream[error == "" and process == "advisory" and (event == "Perform targeted analysis" or event == "Summarise preliminary results")]
+select topic
+insert into KnowledgeGapStream;
+
+partition with (topic of KnowledgeGapStream)
+begin
+    from KnowledgeGapStream#window.time(1 hour)
+    select topic, count() as gaps
+    having gaps == 2
+    insert into RecurringGapStream;
+end;
+
+from RecurringGapStream
+select topic as projectId, topic, "Recurring knowledge gap in advice requests" as title
+insert into ResearchStartStream;
+
+/* A new project starts Process_research */
+from ResearchStartStream[not((projectId == OpenProjects.projectId) in OpenProjects)]
+select projectId, topic, title
+insert into ResearchProjectOut;
+
+from ResearchStartStream[(projectId == OpenProjects.projectId) in OpenProjects]
+select projectId as id, "StartResearch" as event, "A research project with this id is already running" as error
+insert into ProblemLog;
+
+from ResearchStartStream[not((projectId == OpenProjects.projectId) in OpenProjects)]
+select projectId, topic, "Running" as status
+update or insert into OpenProjects
+    set OpenProjects.topic = topic, OpenProjects.status = status
+    on OpenProjects.projectId == projectId;
+
+/* The journal can only decide on a manuscript that is under review */
+from InputStream[action == "ReviewDecision" and not(projectId is null)]
+select projectId, decision
+insert into ReviewStream;
+
+from ReviewStream[(OpenProjects.projectId == projectId and OpenProjects.status == "UnderReview") in OpenProjects]
+select projectId, decision
+insert into ReviewDecisionOut;
+
+from ReviewStream[not((OpenProjects.projectId == projectId and OpenProjects.status == "UnderReview") in OpenProjects)]
+select projectId as id, "ReviewDecision" as event, "No manuscript from this project is under review" as error
+insert into ProblemLog;
+
+from ReviewStream[(OpenProjects.projectId == projectId and OpenProjects.status == "UnderReview") in OpenProjects]
+select projectId, "DecisionReceived" as status
+update OpenProjects
+    set OpenProjects.status = status
+    on OpenProjects.projectId == projectId;
+
+
+/* -----------------------------
+   MIDDLEMAN CALLBACKS (PAIS -> CEP)
+   ----------------------------- */
+
+/* DMI has proposed scope and deadline: the ministry may now confirm */
+from MiddlemanStream[error == "" and event == "Propose scope and deadline"]
+select id as requestId, "AwaitingConfirmation" as status
+update or insert into OpenRequests
+    set OpenRequests.status = status
+    on OpenRequests.requestId == requestId;
+
+/* The request is finished */
+from MiddlemanStream[error == "" and (event == "Advice sent" or event == "Request declined / referred")]
+delete OpenRequests
+    on OpenRequests.requestId == id;
+
+/* A manuscript went to the journal: a review decision may now arrive */
+from MiddlemanStream[error == "" and event == "Submit manuscript to journal"]
+select id as projectId, "UnderReview" as status
+update OpenProjects
+    set OpenProjects.status = status
+    on OpenProjects.projectId == projectId;
+
+/* The paper was accepted and added to the knowledge base: project finished */
+from MiddlemanStream[error == "" and event == "Add published paper to knowledge base"]
+delete OpenProjects
+    on OpenProjects.projectId == id;
+
+
+/* -----------------------------
+   LOGGING
+   ----------------------------- */
+
+from MiddlemanStream[error == ""]
+select id, process, event, timestamp, role, payload
+insert into Logging;
+
+from MiddlemanStream[not(error == "")]
+select id, event, error
+insert into ProblemLog;
