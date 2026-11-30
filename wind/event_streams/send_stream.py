@@ -57,6 +57,17 @@ test_one = [{'id': 'ab5d26bf-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'cloud
             {'id': 'water1010-25149-747rhfhc88ee', 'waterlevel': 174.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
             {'id': 'water1717-25149-747rhfhc88ee', 'waterlevel': 200.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'}]
 
+# Full lifecycle test suite for Process_authority_warning:
+test_data_authority_warning = [
+    {'id': 'auth-wind-01', 'parameterId': 'wind_data', 'mean_wind_speed': 5.0, 'wind_gust': 7.0, 'stationId': '06183'},
+    {'id': 'auth-wind-02', 'parameterId': 'wind_data', 'mean_wind_speed': 21.5, 'wind_gust': 26.3, 'stationId': '06183'},
+    {'id': 'auth-wind-03', 'parameterId': 'wind_data', 'mean_wind_speed': 22.0, 'wind_gust': 26.5, 'stationId': '06183'},
+    {'id': 'auth-wind-04', 'parameterId': 'wind_data', 'mean_wind_speed': 33.5, 'wind_gust': 39.0, 'stationId': '06183'},
+    {'id': 'auth-wind-05', 'parameterId': 'wind_data', 'mean_wind_speed': 4.0, 'wind_gust': 6.0, 'stationId': '06183'},
+    {'id': 'auth-rain-01', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06180'},
+    {'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06180'},
+]
+
 test_data_all = test_data_wind + test_data_cloudburst + test_data_snow + test_data_waterlevel
 
 
@@ -119,6 +130,26 @@ def data_showof(data_list):
             print(f"Error sending event: {error}")
             raise SystemExit(1)
 
+def data_showof_authority_warning(data_list):
+    """Run events and open Process_authority_warning in Camunda Operate."""
+    operate_opened = False
+    show_url = (
+        "http://localhost:8081/operate/processes"
+        "?process=Process_authority_warning&version=1"
+        "&active=true&incidents=true&completed=true&canceled=true"
+    )
+    for idx, data in enumerate(data_list):
+        try:
+            print(f"[{idx + 1}/{len(data_list)}] Sending: {data}")
+            status, response = send_event("http://localhost:7071/dmi", data, timeout=10)
+            print(f"Successfully HTTP {status} {response}")
+            time.sleep(1.5)
+            if not operate_opened and idx >= 1:
+                webbrowser.open(show_url)
+                operate_opened = True
+        except (HTTPError, URLError, TimeoutError) as error:
+            print(f"Error sending event: {error}")
+            raise SystemExit(1)
 
 
 
@@ -127,8 +158,8 @@ def main():
     # data_generator(test_data_cloudburst)
     # data_generator(test_data_snow)
     # data_generator(test_data_waterlevel)
-
-    data_showof(test_data_all)
+    data_showof_authority_warning(test_data_authority_warning)
+    # data_showof(test_data_all)
 
     # data_showof(test_one)
 

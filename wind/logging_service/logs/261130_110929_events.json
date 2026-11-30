@@ -1,0 +1,429 @@
+[
+  {
+    "case_id": "auth-wind-01",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:01.074287+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-01",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 5.0,
+      "wind_gust": 7.0,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "auth-wind-01",
+    "event": "WindDataReceived",
+    "timestamp": "2026-11-30T11:10:01.073390+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-wind-01",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 5.0,
+        "wind_gust": 7.0,
+        "stationId": "06183"
+      },
+      "id": "auth-wind-01",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "auth-wind-01",
+    "event": "WindWarning",
+    "timestamp": "2026-11-30T11:10:01.157159+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 0",
+      "stationId": "06183",
+      "id": "auth-wind-01",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "auth-wind-02",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:02.617329+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-02",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 21.5,
+      "wind_gust": 26.3,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "auth-wind-02",
+    "event": "WindDataReceived",
+    "timestamp": "2026-11-30T11:10:02.622783+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-wind-02",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 21.5,
+        "wind_gust": 26.3,
+        "stationId": "06183"
+      },
+      "id": "auth-wind-02",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "auth-wind-02",
+    "event": "WindWarning",
+    "timestamp": "2026-11-30T11:10:02.685425+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 1",
+      "stationId": "06183",
+      "id": "auth-wind-02",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-02",
+    "event": "AuthorityWeatherEventReceived",
+    "timestamp": "2026-11-30T11:10:02.748467+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-02",
+      "parameterId": "wind_data",
+      "stationId": "06183",
+      "severity": 1,
+      "prev_severity": 1,
+      "warning_level": "Category 1",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-02",
+    "event": "AuthorityWarningNotified",
+    "timestamp": "2026-11-30T11:10:02.802150+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "stationId": "06183",
+      "severity": 1,
+      "warning_level": "Category 1",
+      "id": "auth-wind-02",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-03",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:04.154909+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-03",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 22.0,
+      "wind_gust": 26.5,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "auth-wind-03",
+    "event": "WindDataReceived",
+    "timestamp": "2026-11-30T11:10:04.154975+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-wind-03",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 22.0,
+        "wind_gust": 26.5,
+        "stationId": "06183"
+      },
+      "id": "auth-wind-03",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "auth-wind-03",
+    "event": "WindWarning",
+    "timestamp": "2026-11-30T11:10:04.220887+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 1",
+      "stationId": "06183",
+      "id": "auth-wind-03",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-03",
+    "event": "AuthorityWeatherUpdateReceived",
+    "timestamp": "2026-11-30T11:10:04.257439+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-03",
+      "parameterId": "wind_data",
+      "stationId": "06183",
+      "severity": 1,
+      "warning_level": "Category 1",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-04",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:05.687438+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-04",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 33.5,
+      "wind_gust": 39.0,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "auth-wind-04",
+    "event": "WindDataReceived",
+    "timestamp": "2026-11-30T11:10:05.691003+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-wind-04",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 33.5,
+        "wind_gust": 39.0,
+        "stationId": "06183"
+      },
+      "id": "auth-wind-04",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "auth-wind-04",
+    "event": "WindWarning",
+    "timestamp": "2026-11-30T11:10:05.765115+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 3",
+      "stationId": "06183",
+      "id": "auth-wind-04",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "auth-wind-04",
+    "event": "AuthorityWarningNotified",
+    "timestamp": "2026-11-30T11:10:05.888103+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "stationId": "06183",
+      "severity": 3,
+      "warning_level": "Category 3",
+      "id": "auth-wind-04",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "auth-wind-05",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:07.229842+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-05",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 4.0,
+      "wind_gust": 6.0,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "auth-wind-05",
+    "event": "WindDataReceived",
+    "timestamp": "2026-11-30T11:10:07.231754+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-wind-05",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 4.0,
+        "wind_gust": 6.0,
+        "stationId": "06183"
+      },
+      "id": "auth-wind-05",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "auth-wind-05",
+    "event": "WindWarning",
+    "timestamp": "2026-11-30T11:10:07.285125+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 0",
+      "stationId": "06183",
+      "id": "auth-wind-05",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "auth-wind-05",
+    "event": "AuthorityWeatherUpdateReceived",
+    "timestamp": "2026-11-30T11:10:07.320298+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-wind-05",
+      "parameterId": "wind_data",
+      "stationId": "06183",
+      "severity": 0,
+      "warning_level": "None",
+      "warning": "None"
+    }
+  },
+  {
+    "case_id": "auth-wind-05",
+    "event": "AuthorityDewarningNotified",
+    "timestamp": "2026-11-30T11:10:07.382344+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "stationId": "06183",
+      "severity": 0,
+      "warning_level": "None",
+      "id": "auth-wind-05",
+      "warning": "None"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:08.770780+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-01",
+      "parameterId": "cloudburst_data",
+      "rain": 30.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-11-30T11:10:08.777994+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-rain-01",
+        "parameterId": "cloudburst_data",
+        "rain": 30.0,
+        "stationId": "06180",
+        "value": 30.0
+      },
+      "id": "auth-rain-01",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-11-30T11:10:08.847593+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 2",
+      "stationId": "06180",
+      "id": "auth-rain-01",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "AuthorityWeatherEventReceived",
+    "timestamp": "2026-11-30T11:10:08.892306+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-01",
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "severity": 2,
+      "prev_severity": 2,
+      "warning_level": "Category 2",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "AuthorityWarningNotified",
+    "timestamp": "2026-11-30T11:10:08.955884+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "severity": 2,
+      "warning_level": "Category 2",
+      "id": "auth-rain-01",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "api",
+    "timestamp": "2026-11-30T11:10:10.298192+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data",
+      "rain": 0.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-11-30T11:10:10.312206+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-rain-02",
+        "parameterId": "cloudburst_data",
+        "rain": 0.0,
+        "stationId": "06180",
+        "value": 0.0
+      },
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-11-30T11:10:10.369973+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 0",
+      "stationId": "06180",
+      "id": "auth-rain-02",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "AuthorityDewarningNotified",
+    "timestamp": "2026-11-30T11:10:10.457865+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "severity": 0,
+      "warning_level": "None",
+      "id": "auth-rain-02",
+      "warning": "None"
+    }
+  }
+]
