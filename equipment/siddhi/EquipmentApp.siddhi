@@ -111,7 +111,7 @@ from ActiveWeatherStream[value is null]
 select stationId, "DetectMissing" as action
 insert into EquipmentStream;
 
-/* Rule 2: impossible temperature (Danish records are about -31 and +36) */
+/* Rule 2: impossible temperature (the Danish heat record is 37.0 C, June 2026) */
 from ActiveWeatherStream[not(value is null) and (value > 50.0 or value < -40.0)]
 select stationId, "FlagSuspect" as action
 insert into EquipmentStream;
