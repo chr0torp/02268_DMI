@@ -1,0 +1,522 @@
+[
+  {
+    "case_id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:04.480217+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 0",
+      "stationId": "06183",
+      "id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:05.062754+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 2",
+      "stationId": "06183",
+      "id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:05.584707+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 3",
+      "stationId": "06183",
+      "id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:06.299856+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 1",
+      "stationId": "06183",
+      "id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:06.932966+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 0",
+      "stationId": "06180",
+      "id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "11111111-2222-1111-2222-111111111111",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:07.539491+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 1",
+      "stationId": "06180",
+      "id": "11111111-2222-1111-2222-111111111111",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "22222222-3333-2222-3333-222222222222",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:07.670967+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 1",
+      "stationId": "06180",
+      "id": "22222222-3333-2222-3333-222222222222",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "33333333-4444-3333-4444-333333333333",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:08.251128+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 2",
+      "stationId": "06180",
+      "id": "33333333-4444-3333-4444-333333333333",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "44444444-5555-4444-5555-444444444444",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:08.685628+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 3",
+      "stationId": "06180",
+      "id": "44444444-5555-4444-5555-444444444444",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowWarning",
+    "timestamp": "2026-12-01T14:41:09.308048+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "snow_data",
+      "warning_level": "Category 2",
+      "stationId": "06180",
+      "id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowWarning",
+    "timestamp": "2026-12-01T14:41:09.684444+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "snow_data",
+      "warning_level": "Category 0",
+      "stationId": "06180",
+      "id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowWarning",
+    "timestamp": "2026-12-01T14:41:10.390405+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "snow_data",
+      "warning_level": "Category 3",
+      "stationId": "06180",
+      "id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowWarning",
+    "timestamp": "2026-12-01T14:41:10.837066+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "snow_data",
+      "warning_level": "Category 2",
+      "stationId": "06180",
+      "id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowWarning",
+    "timestamp": "2026-12-01T14:41:11.293124+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "snow_data",
+      "warning_level": "Category 3",
+      "stationId": "06180",
+      "id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "water1111-1111-9d2d-34c4-111111111111",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:11.766362+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "30357",
+      "id": "water1111-1111-9d2d-34c4-111111111111",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "water2222-2222-9d2d-34c4-222222222222",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:12.093680+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 1",
+      "stationId": "30357",
+      "id": "water2222-2222-9d2d-34c4-222222222222",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "water3333-3333-9d2d-34c4-333333333333",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:12.608470+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 2",
+      "stationId": "30357",
+      "id": "water3333-3333-9d2d-34c4-333333333333",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "water4444-4444-9d2d-34c4-444444444444",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:13.118628+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 3",
+      "stationId": "30357",
+      "id": "water4444-4444-9d2d-34c4-444444444444",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "water5555-5555-9d2d-34c4-555555555555",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:13.838893+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "30357",
+      "id": "water5555-5555-9d2d-34c4-555555555555",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "water6666-20101-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:14.256313+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "20101",
+      "id": "water6666-20101-747rhfhc88ee",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "water7777-20101-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:14.636785+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 1",
+      "stationId": "20101",
+      "id": "water7777-20101-747rhfhc88ee",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "water8888-21009-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:15.235023+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 2",
+      "stationId": "20101",
+      "id": "water8888-21009-747rhfhc88ee",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "water9999-21009-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:15.723986+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 3",
+      "stationId": "20101",
+      "id": "water9999-21009-747rhfhc88ee",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "water9999-21009-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:16.198830+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "20101",
+      "id": "water9999-21009-747rhfhc88ee",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "water1010-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:16.692307+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "21009",
+      "id": "water1010-25149-747rhfhc88ee",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "water1111-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:17.152411+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 1",
+      "stationId": "21009",
+      "id": "water1111-25149-747rhfhc88ee",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "water1212-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:17.894053+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 2",
+      "stationId": "21009",
+      "id": "water1212-25149-747rhfhc88ee",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "water1313-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:18.211303+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 3",
+      "stationId": "21009",
+      "id": "water1313-25149-747rhfhc88ee",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "water1313-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:18.897159+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "21009",
+      "id": "water1313-25149-747rhfhc88ee",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "water1414-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:19.282652+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 1",
+      "stationId": "25149",
+      "id": "water1414-25149-747rhfhc88ee",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "water1515-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:19.904076+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 2",
+      "stationId": "25149",
+      "id": "water1515-25149-747rhfhc88ee",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "water1616-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:20.304174+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 3",
+      "stationId": "25149",
+      "id": "water1616-25149-747rhfhc88ee",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "water1717-25149-747rhfhc88ee",
+    "event": "WaterLevelWarning",
+    "timestamp": "2026-12-01T14:41:20.825513+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "waterlevel_data",
+      "warning_level": "Category 0",
+      "stationId": "25149",
+      "id": "water1717-25149-747rhfhc88ee",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "auth-wind-01",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:21.676120+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 0",
+      "stationId": "06183",
+      "id": "auth-wind-01",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "auth-wind-02",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:21.798900+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 1",
+      "stationId": "06183",
+      "id": "auth-wind-02",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-03",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:22.349079+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 1",
+      "stationId": "06183",
+      "id": "auth-wind-03",
+      "warning": "Category 1"
+    }
+  },
+  {
+    "case_id": "auth-wind-04",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:22.884841+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 3",
+      "stationId": "06183",
+      "id": "auth-wind-04",
+      "warning": "Category 3"
+    }
+  },
+  {
+    "case_id": "auth-wind-05",
+    "event": "WindWarning",
+    "timestamp": "2026-12-01T14:41:23.406510+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "wind_data",
+      "warning_level": "Category 0",
+      "stationId": "06183",
+      "id": "auth-wind-05",
+      "warning": "Category 0"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:23.937402+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 2",
+      "stationId": "06180",
+      "id": "auth-rain-01",
+      "warning": "Category 2"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "CloudburstWarning",
+    "timestamp": "2026-12-01T14:41:24.424542+00:00",
+    "error": "",
+    "payload": {
+      "parameterId": "cloudburst_data",
+      "warning_level": "Category 0",
+      "stationId": "06180",
+      "id": "auth-rain-02",
+      "warning": "Category 0"
+    }
+  }
+]

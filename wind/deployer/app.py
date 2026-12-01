@@ -14,7 +14,7 @@ BPMN_FILE1 = os.getenv("BPMN_FILE1", "/bpmn/wind.bpmn")
 BPMN_FILE2 = os.getenv("BPMN_FILE2", "/bpmn/cloudburst.bpmn")
 BPMN_FILE3 = os.getenv("BPMN_FILE3", "/bpmn/snow.bpmn")
 BPMN_FILE4 = os.getenv("BPMN_FILE4", "/bpmn/waterlevel.bpmn")
-BPMN_FILE5 = os.getenv("BPMN_FILE5", "/bpmn/authority_warning.bpmn")
+BPMN_FILE5 = os.getenv("BPMN_FILE5", "/bpmn/issue-authority-warnings.bpmn")
 SIDDHI_CALLBACK_URL = os.getenv("SIDDHI_CALLBACK_URL", "http://siddhi:7072/middleman")
 
 
@@ -158,6 +158,9 @@ def receive_waterlevel_data():
 
 ################# AUTHORITY WARNINGS #########################
 
+AUTO_ACK_AUTHORITIES = os.getenv("AUTO_ACK_AUTHORITIES", "true").lower() == "true"
+MANUAL_ACK_STATION = os.getenv("MANUAL_ACK_STATION", "99999")
+
 def format_warning_category(severity: int) -> str:
     return f"Category {severity}" if severity > 0 else "None"
 
@@ -206,35 +209,93 @@ def receive_authority_warning_update():
         print(f"Error updating authority warning: {error}", flush=True)
         return jsonify({"status": "error", "message": str(error)}), 500
 
-async def notify_authority_warning(job: Job, id, parameterId, stationId, severity):
-    category = format_warning_category(int(severity))
-    await asyncio.to_thread(
-        callback,
-        id,
-        "AuthorityWarningNotified",
-        payload={
-            "parameterId": parameterId,
-            "stationId": stationId,
-            "severity": severity,
+
+@app.post("/authority_ack")
+def receive_authority_ack():
+    """Correlate msg_authority_ack for a specific stationId, authority (BRS/RPLT), and notificationType."""
+    try:
+        data = request.get_json(force=True)
+        station_id = str(data["stationId"])
+        authority = str(data["authority"]).upper()
+        notification_type = str(data["notificationType"]).upper()
+        event_id = data.get("id") or f"{station_id}-{authority}-{notification_type}"
+        parameter_id = data.get("parameterId", "authority_ack")
+
+        correlation_key = f"{station_id}-{authority}-{notification_type}"
+        variables = {
+            "id": event_id,
+            "parameterId": parameter_id,
+            "stationId": station_id,
+            "authority": authority,
+            "notificationType": notification_type,
+            "warning_level": data.get("warning_level", "None"),
+        }
+        callback(event_id, "AuthorityAckReceived", payload=variables)
+        run_async(publish_message("msg_authority_ack", correlation_key, variables))
+        return jsonify({"status": "success", "correlationKey": correlation_key}), 200
+    except Exception as error:
+        print(f"Error correlating authority ACK: {error}", flush=True)
+        return jsonify({"status": "error", "message": str(error)}), 500
+
+
+async def simulate_authority_ack(event_id, parameter_id, station_id, authority, notification_type, category):
+    """Simulate BRS/RPLT acknowledging the notification after a short delay."""
+    try:
+        await asyncio.sleep(0.3)
+        correlation_key = f"{station_id}-{authority}-{notification_type}"
+        ack_payload = {
+            "id": event_id,
+            "parameterId": parameter_id,
+            "stationId": station_id,
+            "authority": authority,
+            "notificationType": notification_type,
             "warning_level": category,
-        },
-    )
-    return {"prev_severity": int(severity), "warning_level": category}
+        }
+        await asyncio.to_thread(callback, event_id, "AuthorityAckReceived", payload=ack_payload)
+        await publish_message("msg_authority_ack", correlation_key, ack_payload)
+    except Exception as error:
+        print(f"Error simulating ACK for {station_id}-{authority}-{notification_type}: {error}", flush=True)
 
 
-async def notify_authority_dewarning(job: Job, id, parameterId, stationId, severity):
-    await asyncio.to_thread(
-        callback,
-        id,
-        "AuthorityDewarningNotified",
-        payload={
-            "parameterId": parameterId,
-            "stationId": stationId,
-            "severity": int(severity),
-            "warning_level": "None",
-        },
-    )
-    return {"warning_level": "None"}
+async def notify_authority(
+    job: Job,
+    authority,
+    notificationType,
+    stationId,
+    severity=0,
+    id=None,
+    parameterId="unknown",
+):
+    station_id = str(stationId)
+    auth = str(authority).upper()
+    notif_type = str(notificationType).upper()
+    sev = int(severity) if severity is not None else 0
+    event_id = id or f"{station_id}-{auth}-{notif_type}"
+
+    if notif_type == "DEWARNING":
+        event_name = "AuthorityDewarningNotified"
+        category = "None"
+    else:
+        event_name = "AuthorityWarningNotified"
+        category = format_warning_category(sev)
+
+    payload = {
+        "id": event_id,
+        "parameterId": parameterId,
+        "stationId": station_id,
+        "authority": auth,
+        "notificationType": notif_type,
+        "severity": sev,
+        "warning_level": category,
+    }
+    await asyncio.to_thread(callback, event_id, event_name, payload=payload)
+
+    if AUTO_ACK_AUTHORITIES and station_id != MANUAL_ACK_STATION:
+        if auth == "BRS":
+            start_msg = "brs_msg_dewarn" if notif_type == "DEWARNING" else "brs_msg_warning"
+        else:
+            start_msg = "rlpt_msg_warning"  # matches Message_25ov7jl in BPMN
+        await publish_message(start_msg, f"{station_id}-{auth}-{notif_type}", payload)
 
 async def warning_complete(job: Job, id, parameterId, warning_level="Unknown", stationId=None):
     if parameterId == "wind_data":
@@ -253,12 +314,73 @@ async def warning_complete(job: Job, id, parameterId, warning_level="Unknown", s
         id,
         warning,
         payload={
-            "parameterId": parameterId, 
+            "parameterId": parameterId,
             "warning_level": warning_level,
-            "stationId": stationId
+            "stationId": stationId,
         },
     )
 
+async def send_authority_ack_from_pool(
+    job: Job,
+    authority: str,
+    notification_type: str,
+    stationId,
+    id=None,
+    parameterId="unknown",
+    severity=0,
+):
+    station_id = str(stationId)
+    sev = int(severity) if severity is not None else 0
+    event_id = id or f"{station_id}-{authority}-{notification_type}"
+    category = "None" if notification_type == "DEWARNING" else format_warning_category(sev)
+    correlation_key = f"{station_id}-{authority}-{notification_type}"
+
+    ack_payload = {
+        "id": event_id,
+        "parameterId": parameterId,
+        "stationId": station_id,
+        "authority": authority,
+        "notificationType": notification_type,
+        "warning_level": category,
+    }
+    await asyncio.to_thread(callback, event_id, "AuthorityAckReceived", payload=ack_payload)
+    await publish_message("msg_authority_ack", correlation_key, ack_payload)
+
+
+async def brs_ack_warning(
+    job: Job,
+    stationId,
+    id=None,
+    parameterId="unknown",
+    severity=0,
+    notificationType="WARNING",
+    **kwargs,
+):
+    await send_authority_ack_from_pool(job, "BRS", "WARNING", stationId, id, parameterId, severity)
+
+
+async def brs_ack_dewarning(
+    job: Job,
+    stationId,
+    id=None,
+    parameterId="unknown",
+    severity=0,
+    notificationType="DEWARNING",
+    **kwargs,
+):
+    await send_authority_ack_from_pool(job, "BRS", "DEWARNING", stationId, id, parameterId, severity)
+
+
+async def rplt_ack_warning(
+    job: Job,
+    stationId,
+    notificationType="WARNING",
+    id=None,
+    parameterId="unknown",
+    severity=0,
+    **kwargs,
+):
+    await send_authority_ack_from_pool(job, "RPLT", str(notificationType).upper(), stationId, id, parameterId, severity)
 
 async def deploy_and_work():
     global client, worker
@@ -272,14 +394,21 @@ async def deploy_and_work():
                 variables_to_fetch=["id", "parameterId", "warning_level", "stationId"],
             )(warning_complete)
             worker.task(
-                task_type="notify-authority-warning",
-                variables_to_fetch=["id", "parameterId", "stationId", "severity"],
-            )(notify_authority_warning)
+                task_type="notify-authority",
+                variables_to_fetch=[
+                    "id",
+                    "parameterId",
+                    "stationId",
+                    "severity",
+                    "authority",
+                    "notificationType",
+                ],
+            )(notify_authority)
 
-            worker.task(
-                task_type="notify-authority-dewarning",
-                variables_to_fetch=["id", "parameterId", "stationId", "severity"],
-            )(notify_authority_dewarning)
+            common_vars = ["id", "parameterId", "stationId", "severity", "notificationType"]
+            worker.task(task_type="brs-ack-warning", variables_to_fetch=common_vars)(brs_ack_warning)
+            worker.task(task_type="brs-ack-dewarning", variables_to_fetch=common_vars)(brs_ack_dewarning)
+            worker.task(task_type="rplt-ack-warning", variables_to_fetch=common_vars)(rplt_ack_warning)
 
             deployment = await client.deploy_process(
                 BPMN_FILE1, BPMN_FILE2, BPMN_FILE3, BPMN_FILE4, BPMN_FILE5

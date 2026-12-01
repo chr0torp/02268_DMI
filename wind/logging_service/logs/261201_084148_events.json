@@ -1,0 +1,548 @@
+[
+  {
+    "case_id": "auth-wind-05",
+    "event": "WindDataReceived",
+    "timestamp": "2026-12-01T13:49:57.780637+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-wind-05",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 4.0,
+        "wind_gust": 6.0,
+        "stationId": "06183"
+      },
+      "id": "auth-wind-05",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "api",
+    "timestamp": "2026-12-01T13:49:58.285681+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-01",
+      "parameterId": "cloudburst_data",
+      "rain": 30.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "auth-rain-01",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:49:58.286586+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-rain-01",
+        "parameterId": "cloudburst_data",
+        "rain": 30.0,
+        "stationId": "06180",
+        "value": 30.0
+      },
+      "id": "auth-rain-01",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "api",
+    "timestamp": "2026-12-01T13:49:58.792011+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data",
+      "rain": 0.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:49:58.792269+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "auth-rain-02",
+        "parameterId": "cloudburst_data",
+        "rain": 0.0,
+        "stationId": "06180",
+        "value": 0.0
+      },
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "0ad81c4a-a49e-73d9-c049-21a5badf3bcb",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:38.979200+00:00",
+    "error": "",
+    "payload": {
+      "id": "0ad81c4a-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 21.49,
+      "wind_gust": 26.3466,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "0ad81c4a-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindDataReceived",
+    "timestamp": "2026-12-01T13:52:38.982791+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "0ad81c4a-a49e-73d9-c049-21a5badf3bcb",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 21.49,
+        "wind_gust": 26.3466,
+        "stationId": "06183"
+      },
+      "id": "0ad81c4a-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:39.487046+00:00",
+    "error": "",
+    "payload": {
+      "id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 2.49,
+      "wind_gust": 2.3466,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindDataReceived",
+    "timestamp": "2026-12-01T13:52:39.488520+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 2.49,
+        "wind_gust": 2.3466,
+        "stationId": "06183"
+      },
+      "id": "shfreiw2-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:39.991251+00:00",
+    "error": "",
+    "payload": {
+      "id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 25.49,
+      "wind_gust": 26.3466,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindDataReceived",
+    "timestamp": "2026-12-01T13:52:39.992067+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 25.49,
+        "wind_gust": 26.3466,
+        "stationId": "06183"
+      },
+      "id": "12345678-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:40.499862+00:00",
+    "error": "",
+    "payload": {
+      "id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 33.49,
+      "wind_gust": 26.3466,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindDataReceived",
+    "timestamp": "2026-12-01T13:52:40.500380+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 33.49,
+        "wind_gust": 26.3466,
+        "stationId": "06183"
+      },
+      "id": "66665554-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:41.006620+00:00",
+    "error": "",
+    "payload": {
+      "id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data",
+      "mean_wind_speed": 21.49,
+      "wind_gust": 26.3466,
+      "stationId": "06183"
+    }
+  },
+  {
+    "case_id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+    "event": "WindDataReceived",
+    "timestamp": "2026-12-01T13:52:41.006742+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+        "parameterId": "wind_data",
+        "mean_wind_speed": 21.49,
+        "wind_gust": 26.3466,
+        "stationId": "06183"
+      },
+      "id": "9r2gd77r-a49e-73d9-c049-21a5badf3bcb",
+      "parameterId": "wind_data"
+    }
+  },
+  {
+    "case_id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:41.515033+00:00",
+    "error": "",
+    "payload": {
+      "id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "cloudburst_data",
+      "rain": 0.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:52:41.513060+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+        "parameterId": "cloudburst_data",
+        "rain": 0.0,
+        "stationId": "06180",
+        "value": 0.0
+      },
+      "id": "ab5d26bf-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "11111111-2222-1111-2222-111111111111",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:42.018178+00:00",
+    "error": "",
+    "payload": {
+      "id": "11111111-2222-1111-2222-111111111111",
+      "parameterId": "cloudburst_data",
+      "rain": 16.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "11111111-2222-1111-2222-111111111111",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:52:42.018944+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "11111111-2222-1111-2222-111111111111",
+        "parameterId": "cloudburst_data",
+        "rain": 16.0,
+        "stationId": "06180",
+        "value": 16.0
+      },
+      "id": "11111111-2222-1111-2222-111111111111",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "22222222-3333-2222-3333-222222222222",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:42.522956+00:00",
+    "error": "",
+    "payload": {
+      "id": "22222222-3333-2222-3333-222222222222",
+      "parameterId": "cloudburst_data",
+      "rain": 20.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "22222222-3333-2222-3333-222222222222",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:52:42.522400+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "22222222-3333-2222-3333-222222222222",
+        "parameterId": "cloudburst_data",
+        "rain": 20.0,
+        "stationId": "06180",
+        "value": 20.0
+      },
+      "id": "22222222-3333-2222-3333-222222222222",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "33333333-4444-3333-4444-333333333333",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:43.028539+00:00",
+    "error": "",
+    "payload": {
+      "id": "33333333-4444-3333-4444-333333333333",
+      "parameterId": "cloudburst_data",
+      "rain": 30.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "33333333-4444-3333-4444-333333333333",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:52:43.029165+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "33333333-4444-3333-4444-333333333333",
+        "parameterId": "cloudburst_data",
+        "rain": 30.0,
+        "stationId": "06180",
+        "value": 30.0
+      },
+      "id": "33333333-4444-3333-4444-333333333333",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "44444444-5555-4444-5555-444444444444",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:43.532876+00:00",
+    "error": "",
+    "payload": {
+      "id": "44444444-5555-4444-5555-444444444444",
+      "parameterId": "cloudburst_data",
+      "rain": 40.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "44444444-5555-4444-5555-444444444444",
+    "event": "CloudburstDataReceived",
+    "timestamp": "2026-12-01T13:52:43.533455+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "44444444-5555-4444-5555-444444444444",
+        "parameterId": "cloudburst_data",
+        "rain": 40.0,
+        "stationId": "06180",
+        "value": 40.0
+      },
+      "id": "44444444-5555-4444-5555-444444444444",
+      "parameterId": "cloudburst_data"
+    }
+  },
+  {
+    "case_id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:44.041108+00:00",
+    "error": "",
+    "payload": {
+      "id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data",
+      "snow": 18.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowDataReceived",
+    "timestamp": "2026-12-01T13:52:44.041808+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+        "parameterId": "snow_data",
+        "snow": 18.0,
+        "stationId": "06180",
+        "value": 18.0
+      },
+      "id": "snow1111-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data"
+    }
+  },
+  {
+    "case_id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:44.547415+00:00",
+    "error": "",
+    "payload": {
+      "id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data",
+      "snow": 10.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowDataReceived",
+    "timestamp": "2026-12-01T13:52:44.548627+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+        "parameterId": "snow_data",
+        "snow": 10.0,
+        "stationId": "06180",
+        "value": 10.0
+      },
+      "id": "snow2222-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data"
+    }
+  },
+  {
+    "case_id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:45.053518+00:00",
+    "error": "",
+    "payload": {
+      "id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data",
+      "snow": 28.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowDataReceived",
+    "timestamp": "2026-12-01T13:52:45.054109+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+        "parameterId": "snow_data",
+        "snow": 28.0,
+        "stationId": "06180",
+        "value": 28.0
+      },
+      "id": "snow3333-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data"
+    }
+  },
+  {
+    "case_id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:45.558596+00:00",
+    "error": "",
+    "payload": {
+      "id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data",
+      "snow": 20.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowDataReceived",
+    "timestamp": "2026-12-01T13:52:45.558922+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+        "parameterId": "snow_data",
+        "snow": 20.0,
+        "stationId": "06180",
+        "value": 20.0
+      },
+      "id": "snow4444-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data"
+    }
+  },
+  {
+    "case_id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:46.064485+00:00",
+    "error": "",
+    "payload": {
+      "id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data",
+      "snow": 25.0,
+      "stationId": "06180"
+    }
+  },
+  {
+    "case_id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+    "event": "SnowDataReceived",
+    "timestamp": "2026-12-01T13:52:46.065311+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+        "parameterId": "snow_data",
+        "snow": 25.0,
+        "stationId": "06180",
+        "value": 25.0
+      },
+      "id": "snow5555-7cd6-d557-bc9e-33619baaa0e3",
+      "parameterId": "snow_data"
+    }
+  },
+  {
+    "case_id": "water1111-1111-9d2d-34c4-111111111111",
+    "event": "api",
+    "timestamp": "2026-12-01T13:52:46.570048+00:00",
+    "error": "",
+    "payload": {
+      "id": "water1111-1111-9d2d-34c4-111111111111",
+      "parameterId": "waterlevel_data",
+      "waterlevel": 27.0,
+      "stationId": "30357",
+      "area": "\u00d8sters\u00f8en/indre farvande"
+    }
+  },
+  {
+    "case_id": "water1111-1111-9d2d-34c4-111111111111",
+    "event": "WaterLevelDataReceived",
+    "timestamp": "2026-12-01T13:52:46.571070+00:00",
+    "error": "",
+    "payload": {
+      "event": {
+        "id": "water1111-1111-9d2d-34c4-111111111111",
+        "parameterId": "waterlevel_data",
+        "waterlevel": 27.0,
+        "area": "\u00d8sters\u00f8en/indre farvande",
+        "stationId": "30357",
+        "water_level": 27.0
+      },
+      "id": "water1111-1111-9d2d-34c4-111111111111",
+      "parameterId": "waterlevel_data"
+    }
+  }
+]
