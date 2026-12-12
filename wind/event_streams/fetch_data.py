@@ -170,22 +170,20 @@ def get_WaterLevel_data(station):
 
 
 if __name__ == "__main__":
+    print("Fetching wind data...")
+    wind_data = get_wind_data()
+    if wind_data is not None:
+        print(f"wind data: {wind_data}")
 
+    print("Fetching cloudburst data...")
+    cloudburst_data = get_cloudburst_data()
+    if cloudburst_data is not None:
+        print(f"cloudburst data: {cloudburst_data}")
 
-    # print("Fetching wind data...")
-    # wind_data = get_wind_data()
-    # if wind_data is not None:
-    #     print(f"wind data: {wind_data}")
-
-    # print("Fetching cloudburst data...")
-    # cloudburst_data = get_cloudburst_data()
-    # if cloudburst_data is not None:
-    #     print(f"cloudburst data: {cloudburst_data}")
-
-    # print("Fetching snow data...")
-    # snow_data = get_Snow_data()
-    # if snow_data is not None:
-    #     print(f"snow data: {snow_data}")    
+    print("Fetching snow data...")
+    snow_data = get_Snow_data()
+    if snow_data is not None:
+        print(f"snow data: {snow_data}")    
 
     print("Fetching water level data...")
     waterlevel_data = get_WaterLevel_data("30357")
