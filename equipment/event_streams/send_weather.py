@@ -1,6 +1,6 @@
 """Send weather readings to Siddhi, so Siddhi can spot broken equipment.
 
-Fake mode (default): sends made-up readings, some of them broken on purpose.
+Fake mode: sends made-up readings, some of them broken on purpose.
     python send_weather.py
 
 Real mode: fetches the newest temperature from DMI for each station and sends it.

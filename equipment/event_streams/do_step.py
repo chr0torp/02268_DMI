@@ -11,9 +11,14 @@ The result (accepted or refused) shows up in the microservice logs in Docker Des
 
 import argparse
 import json
+import time
 from urllib.request import Request, urlopen
 
 SIDDHI_URL = "http://localhost:7071/equipment"
+
+# Pause after each step, so the graph has handled it before the next one arrives.
+# Without it, quick steps can overtake each other and be refused.
+WAIT_SECONDS = 2
 
 # What each event ID in the graph means
 EVENTS = {
@@ -59,6 +64,7 @@ def main():
         for event_id in REPAIR_STEPS:
             input(f"Press Enter to do: {EVENTS[event_id]} ")
             send_step(args.station, event_id)
+            time.sleep(WAIT_SECONDS)
     elif args.event in EVENTS:
         send_step(args.station, args.event)
     else:

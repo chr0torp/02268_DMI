@@ -1,0 +1,3400 @@
+<?xml version='1.0' encoding='utf-8'?>
+<log xes.version="2.0" xes.features="nested-attributes" openxes.version="1.0RC7">
+  <extension name="concept" prefix="concept" uri="http://www.xes-standard.org/concept.xesext" />
+  <extension name="time" prefix="time" uri="http://www.xes-standard.org/time.xesext" />
+  <extension name="org" prefix="org" uri="http://www.xes-standard.org/org.xesext" />
+  <global scope="trace">
+    <string key="concept:name" value="name" />
+  </global>
+  <global scope="event">
+    <string key="concept:name" value="name" />
+    <date key="time:timestamp" value="2024-01-01T00:00:00.000+00:00" />
+    <string key="org:resource" value="resource" />
+  </global>
+  <classifier name="Event Name" keys="concept:name" />
+  <trace>
+    <string key="concept:name" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:38.675118+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="21.49" />
+      <string key="payload:wind_gust" value="26.3466" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:38.675123+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:event" value="{'id': '0ad81c4a-a49e-73d9-c049-21a5badf3bcb', 'parameterId': 'wind_data', 'mean_wind_speed': 21.49, 'wind_gust': 26.3466, 'stationId': '06183'}" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.341732+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.744243+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.743838+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.890599+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.950181+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="0ad81c4a-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.220047+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="2.49" />
+      <string key="payload:wind_gust" value="2.3466" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.221704+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:event" value="{'id': 'shfreiw2-a49e-73d9-c049-21a5badf3bcb', 'parameterId': 'wind_data', 'mean_wind_speed': 2.49, 'wind_gust': 2.3466, 'stationId': '06183'}" />
+      <string key="payload:id" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.342011+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="shfreiw2-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.751346+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="25.49" />
+      <string key="payload:wind_gust" value="26.3466" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:39.970608+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.262963+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.262771+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.401021+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.439172+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="12345678-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.257354+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="33.49" />
+      <string key="payload:wind_gust" value="26.3466" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.257721+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:event" value="{'id': '66665554-a49e-73d9-c049-21a5badf3bcb', 'parameterId': 'wind_data', 'mean_wind_speed': 33.49, 'wind_gust': 26.3466, 'stationId': '06183'}" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.370697+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.381492+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.687003+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.686837+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.792559+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.824699+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="66665554-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.764287+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="21.49" />
+      <string key="payload:wind_gust" value="26.3466" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.765228+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:event" value="{'id': '9r2gd77r-a49e-73d9-c049-21a5badf3bcb', 'parameterId': 'wind_data', 'mean_wind_speed': 21.49, 'wind_gust': 26.3466, 'stationId': '06183'}" />
+      <string key="payload:id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:40.985363+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.005400+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:id" value="9r2gd77r-a49e-73d9-c049-21a5badf3bcb" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.274226+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="0.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.275478+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:event" value="{'id': 'ab5d26bf-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06180', 'value': 0.0}" />
+      <string key="payload:id" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.337663+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="ab5d26bf-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="11111111-2222-1111-2222-111111111111" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.781335+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="16.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.782226+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:event" value="{'id': '11111111-2222-1111-2222-111111111111', 'parameterId': 'cloudburst_data', 'rain': 16.0, 'stationId': '06180', 'value': 16.0}" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.846024+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.852345+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.951212+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:41.951045+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.035531+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.072808+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:id" value="11111111-2222-1111-2222-111111111111" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="22222222-3333-2222-3333-222222222222" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.287194+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="20.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.287672+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:event" value="{'id': '22222222-3333-2222-3333-222222222222', 'parameterId': 'cloudburst_data', 'rain': 20.0, 'stationId': '06180', 'value': 20.0}" />
+      <string key="payload:id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.353696+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.360851+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:id" value="22222222-3333-2222-3333-222222222222" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="33333333-4444-3333-4444-333333333333" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.795526+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="30.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.797384+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:event" value="{'id': '33333333-4444-3333-4444-333333333333', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06180', 'value': 30.0}" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.857384+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.863632+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.950270+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:42.950509+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.029821+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.067461+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:id" value="33333333-4444-3333-4444-333333333333" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="44444444-5555-4444-5555-444444444444" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.301880+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="40.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.302776+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:event" value="{'id': '44444444-5555-4444-5555-444444444444', 'parameterId': 'cloudburst_data', 'rain': 40.0, 'stationId': '06180', 'value': 40.0}" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.453133+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.463987+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.711900+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.712095+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.839047+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.876555+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:id" value="44444444-5555-4444-5555-444444444444" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.808406+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:snow" value="18.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:43.809813+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:event" value="{'id': 'snow1111-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'snow_data', 'snow': 18.0, 'stationId': '06180', 'value': 18.0}" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.143805+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.151574+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.352731+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.352479+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.465552+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.512860+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow1111-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.314950+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:snow" value="10.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.315625+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:event" value="{'id': 'snow2222-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'snow_data', 'snow': 10.0, 'stationId': '06180', 'value': 10.0}" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.432125+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.438335+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.804459+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.804231+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.925244+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.957003+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow2222-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.821132+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:snow" value="28.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.989801+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:44.994020+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:prev_severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.239372+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.239244+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.341123+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.377018+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow3333-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.328623+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:snow" value="20.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.328754+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:event" value="{'id': 'snow4444-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'snow_data', 'snow': 20.0, 'stationId': '06180', 'value': 20.0}" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.540368+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.546616+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.749762+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.748986+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.813683+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.865321+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow4444-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.834300+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:snow" value="25.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:45.835641+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:event" value="{'id': 'snow5555-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'snow_data', 'snow': 25.0, 'stationId': '06180', 'value': 25.0}" />
+      <string key="payload:id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="SnowWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.035157+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.042610+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:id" value="snow5555-7cd6-d557-bc9e-33619baaa0e3" />
+      <string key="payload:parameterId" value="snow_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1111-1111-9d2d-34c4-111111111111" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.341414+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-1111-9d2d-34c4-111111111111" />
+      <string key="payload:id" value="water1111-1111-9d2d-34c4-111111111111" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="27.0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:area" value="Østersøen/indre farvande" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.344377+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-1111-9d2d-34c4-111111111111" />
+      <string key="payload:event" value="{'id': 'water1111-1111-9d2d-34c4-111111111111', 'parameterId': 'waterlevel_data', 'waterlevel': 27.0, 'area': 'Østersøen/indre farvande', 'stationId': '30357', 'water_level': 27.0}" />
+      <string key="payload:id" value="water1111-1111-9d2d-34c4-111111111111" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.421279+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-1111-9d2d-34c4-111111111111" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:id" value="water1111-1111-9d2d-34c4-111111111111" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water2222-2222-9d2d-34c4-222222222222" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.850870+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="130.0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:area" value="Østersøen/indre farvande" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.851393+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:event" value="{'id': 'water2222-2222-9d2d-34c4-222222222222', 'parameterId': 'waterlevel_data', 'waterlevel': 130.0, 'area': 'Østersøen/indre farvande', 'stationId': '30357', 'water_level': 130.0}" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.935478+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:46.940388+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.025597+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.025875+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.105043+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.138242+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:id" value="water2222-2222-9d2d-34c4-222222222222" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water3333-3333-9d2d-34c4-333333333333" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.356252+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="150.0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:area" value="Østersøen/indre farvande" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.357278+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:event" value="{'id': 'water3333-3333-9d2d-34c4-333333333333', 'parameterId': 'waterlevel_data', 'waterlevel': 150.0, 'area': 'Østersøen/indre farvande', 'stationId': '30357', 'water_level': 150.0}" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.422807+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.431891+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.670655+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.670435+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.773179+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.805675+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:id" value="water3333-3333-9d2d-34c4-333333333333" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water4444-4444-9d2d-34c4-444444444444" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.860977+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="280.0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:area" value="Østersøen/indre farvande" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:47.861313+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:event" value="{'id': 'water4444-4444-9d2d-34c4-444444444444', 'parameterId': 'waterlevel_data', 'waterlevel': 280.0, 'area': 'Østersøen/indre farvande', 'stationId': '30357', 'water_level': 280.0}" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.020993+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.026496+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.127353+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.127511+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.225145+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.292308+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:id" value="water4444-4444-9d2d-34c4-444444444444" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water5555-5555-9d2d-34c4-555555555555" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.365468+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="32.0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:area" value="Østersøen/indre farvande" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.365431+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:event" value="{'id': 'water5555-5555-9d2d-34c4-555555555555', 'parameterId': 'waterlevel_data', 'waterlevel': 32.0, 'area': 'Østersøen/indre farvande', 'stationId': '30357', 'water_level': 32.0}" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.540204+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.551441+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.630078+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.630233+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.830744+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:id" value="water5555-5555-9d2d-34c4-555555555555" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="30357" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water6666-20101-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.869926+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water6666-20101-747rhfhc88ee" />
+      <string key="payload:id" value="water6666-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="126.0" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:area" value="Skagerrak/Limfjorden" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:48.870794+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water6666-20101-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water6666-20101-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 126.0, 'area': 'Skagerrak/Limfjorden', 'stationId': '20101', 'water_level': 126.0}" />
+      <string key="payload:id" value="water6666-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water7777-20101-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.375130+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="136.0" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:area" value="Skagerrak/Limfjorden" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.375588+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water7777-20101-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 136.0, 'area': 'Skagerrak/Limfjorden', 'stationId': '20101', 'water_level': 136.0}" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.610006+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.616117+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.832160+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.832024+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.938823+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:id" value="water7777-20101-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water8888-21009-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.881532+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="146.0" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:area" value="Skagerrak/Limfjorden" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:49.883163+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water8888-21009-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 146.0, 'area': 'Skagerrak/Limfjorden', 'stationId': '20101', 'water_level': 146.0}" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.070989+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.076085+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.259739+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.260677+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.334961+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.366379+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water8888-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water9999-21009-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.387011+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="164.0" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:area" value="Skagerrak/Limfjorden" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.568545+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.572863+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.687537+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.687817+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.767535+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.805162+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.890940+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="4.0" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:area" value="Skagerrak/Limfjorden" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:50.890991+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water9999-21009-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 4.0, 'area': 'Skagerrak/Limfjorden', 'stationId': '20101', 'water_level': 4.0}" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.101471+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.107383+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.211536+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.212367+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.293261+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.327765+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:id" value="water9999-21009-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="20101" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1010-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.395142+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1010-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1010-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="174.0" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:area" value="Vestkysten" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.395102+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1010-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1010-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 174.0, 'area': 'Vestkysten', 'stationId': '21009', 'water_level': 174.0}" />
+      <string key="payload:id" value="water1010-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.532684+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1010-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:id" value="water1010-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1111-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.900034+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="194.0" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:area" value="Vestkysten" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.899970+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1111-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 194.0, 'area': 'Vestkysten', 'stationId': '21009', 'water_level': 194.0}" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.973943+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:51.978113+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.062297+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.063132+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.141129+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.174430+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1111-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1212-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.405414+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="288.0" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:area" value="Vestkysten" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.405643+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1212-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 288.0, 'area': 'Vestkysten', 'stationId': '21009', 'water_level': 288.0}" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.458237+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.463507+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.590258+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.590001+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.673220+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.705562+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1212-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1313-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.910674+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="304.0" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:area" value="Vestkysten" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.911473+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1313-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 304.0, 'area': 'Vestkysten', 'stationId': '21009', 'water_level': 304.0}" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.968514+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:52.963808+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.052153+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.052861+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.126936+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.417633+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="4.0" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:area" value="Vestkysten" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.418203+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1313-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 4.0, 'area': 'Vestkysten', 'stationId': '21009', 'water_level': 4.0}" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.475547+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.585339+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.585176+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.686105+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.721024+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1313-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="21009" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1414-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.923875+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="250.0" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:area" value="Vadehavet" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:53.924733+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1414-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 250.0, 'area': 'Vadehavet', 'stationId': '25149', 'water_level': 250.0}" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.172503+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.167393+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.300905+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.302261+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.404489+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.440732+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1414-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1515-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.431267+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="392.0" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:area" value="Vadehavet" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.432025+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1515-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 392.0, 'area': 'Vadehavet', 'stationId': '25149', 'water_level': 392.0}" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.615382+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.621473+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.766345+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.765686+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.846493+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.881566+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1515-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1616-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.935021+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="500.0" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:area" value="Vadehavet" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:54.936657+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1616-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 500.0, 'area': 'Vadehavet', 'stationId': '25149', 'water_level': 500.0}" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.112170+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.107481+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.213329+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.214091+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.297874+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.346869+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1616-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="water1717-25149-747rhfhc88ee" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.440724+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:waterlevel" value="200.0" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:area" value="Vadehavet" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.442695+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:event" value="{'id': 'water1717-25149-747rhfhc88ee', 'parameterId': 'waterlevel_data', 'waterlevel': 200.0, 'area': 'Vadehavet', 'stationId': '25149', 'water_level': 200.0}" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WaterLevelWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.590975+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.597418+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.694944+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.693593+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.781392+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.816431+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:id" value="water1717-25149-747rhfhc88ee" />
+      <string key="payload:parameterId" value="waterlevel_data" />
+      <string key="payload:stationId" value="25149" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-01" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.945049+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="5.0" />
+      <string key="payload:wind_gust" value="7.0" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:55.946201+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:event" value="{'id': 'auth-wind-01', 'parameterId': 'wind_data', 'mean_wind_speed': 5.0, 'wind_gust': 7.0, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.072749+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.077419+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.177784+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.178708+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.261916+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.298531+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-02" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.450240+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="21.5" />
+      <string key="payload:wind_gust" value="26.3" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.451353+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:event" value="{'id': 'auth-wind-02', 'parameterId': 'wind_data', 'mean_wind_speed': 21.5, 'wind_gust': 26.3, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.526196+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.530672+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.616731+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.616480+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.694600+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.730446+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-03" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.955370+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="22.0" />
+      <string key="payload:wind_gust" value="26.5" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:56.957875+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:event" value="{'id': 'auth-wind-03', 'parameterId': 'wind_data', 'mean_wind_speed': 22.0, 'wind_gust': 26.5, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.017442+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.025266+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-04" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.461063+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="33.5" />
+      <string key="payload:wind_gust" value="39.0" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.463800+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:event" value="{'id': 'auth-wind-04', 'parameterId': 'wind_data', 'mean_wind_speed': 33.5, 'wind_gust': 39.0, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.526978+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.532526+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.619952+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.621546+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.699720+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.738381+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-05" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.966177+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="4.0" />
+      <string key="payload:wind_gust" value="6.0" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:57.968807+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:event" value="{'id': 'auth-wind-05', 'parameterId': 'wind_data', 'mean_wind_speed': 4.0, 'wind_gust': 6.0, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.030833+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.124917+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.126268+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.203860+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.240779+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-rain-01" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.471130+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="30.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.473952+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:event" value="{'id': 'auth-rain-01', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06180', 'value': 30.0}" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.536766+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.627684+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.627453+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.729555+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="WARNING" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-rain-02" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.975589+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="0.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:58.978472+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:event" value="{'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06180', 'value': 0.0}" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:59.034174+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:59.115887+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityDewarningNotified" />
+      <date key="time:timestamp" value="2026-12-01T15:00:59.115546+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:59.193057+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="RPLT" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityAckReceived" />
+      <date key="time:timestamp" value="2026-12-01T15:00:59.224488+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:authority" value="BRS" />
+      <string key="payload:notificationType" value="DEWARNING" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+</log>

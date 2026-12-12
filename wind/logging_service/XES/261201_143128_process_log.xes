@@ -1,0 +1,313 @@
+<?xml version='1.0' encoding='utf-8'?>
+<log xes.version="2.0" xes.features="nested-attributes" openxes.version="1.0RC7">
+  <extension name="concept" prefix="concept" uri="http://www.xes-standard.org/concept.xesext" />
+  <extension name="time" prefix="time" uri="http://www.xes-standard.org/time.xesext" />
+  <extension name="org" prefix="org" uri="http://www.xes-standard.org/org.xesext" />
+  <global scope="trace">
+    <string key="concept:name" value="name" />
+  </global>
+  <global scope="event">
+    <string key="concept:name" value="name" />
+    <date key="time:timestamp" value="2024-01-01T00:00:00.000+00:00" />
+    <string key="org:resource" value="resource" />
+  </global>
+  <classifier name="Event Name" keys="concept:name" />
+  <trace>
+    <string key="concept:name" value="auth-wind-01" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:01.534701+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="5.0" />
+      <string key="payload:wind_gust" value="7.0" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:01.539130+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:event" value="{'id': 'auth-wind-01', 'parameterId': 'wind_data', 'mean_wind_speed': 5.0, 'wind_gust': 7.0, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T14:33:01.594243+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-01" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-01" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-02" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.040659+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="21.5" />
+      <string key="payload:wind_gust" value="26.3" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.044289+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:event" value="{'id': 'auth-wind-02', 'parameterId': 'wind_data', 'mean_wind_speed': 21.5, 'wind_gust': 26.3, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.101029+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherEventReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.108065+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-02" />
+      <string key="payload:id" value="auth-wind-02" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:prev_severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-03" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.550076+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="22.0" />
+      <string key="payload:wind_gust" value="26.5" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.552830+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:event" value="{'id': 'auth-wind-03', 'parameterId': 'wind_data', 'mean_wind_speed': 22.0, 'wind_gust': 26.5, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.610490+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:02.616286+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-03" />
+      <string key="payload:id" value="auth-wind-03" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="1" />
+      <string key="payload:warning_level" value="Category 1" />
+      <string key="payload:warning" value="Category 1" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-04" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.055550+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="33.5" />
+      <string key="payload:wind_gust" value="39.0" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.058975+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:event" value="{'id': 'auth-wind-04', 'parameterId': 'wind_data', 'mean_wind_speed': 33.5, 'wind_gust': 39.0, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.131534+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-04" />
+      <string key="payload:id" value="auth-wind-04" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="3" />
+      <string key="payload:warning_level" value="Category 3" />
+      <string key="payload:warning" value="Category 3" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-wind-05" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.560313+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:mean_wind_speed" value="4.0" />
+      <string key="payload:wind_gust" value="6.0" />
+      <string key="payload:stationId" value="06183" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.561807+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:event" value="{'id': 'auth-wind-05', 'parameterId': 'wind_data', 'mean_wind_speed': 4.0, 'wind_gust': 6.0, 'stationId': '06183'}" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="WindWarning" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.611571+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:03.619748+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-wind-05" />
+      <string key="payload:id" value="auth-wind-05" />
+      <string key="payload:parameterId" value="wind_data" />
+      <string key="payload:stationId" value="06183" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-rain-01" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.065959+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="30.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.068502+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:event" value="{'id': 'auth-rain-01', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06180', 'value': 30.0}" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.124814+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.133343+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-01" />
+      <string key="payload:id" value="auth-rain-01" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="2" />
+      <string key="payload:warning_level" value="Category 2" />
+      <string key="payload:warning" value="Category 2" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="auth-rain-02" />
+    <event>
+      <string key="concept:name" value="api" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.571472+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:rain" value="0.0" />
+      <string key="payload:stationId" value="06180" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstDataReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.573663+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:event" value="{'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06180', 'value': 0.0}" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+    </event>
+    <event>
+      <string key="concept:name" value="CloudburstWarning" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.633366+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:warning_level" value="Category 0" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:warning" value="Category 0" />
+    </event>
+    <event>
+      <string key="concept:name" value="AuthorityWeatherUpdateReceived" />
+      <date key="time:timestamp" value="2026-12-01T14:33:04.639764+00:00" />
+      <string key="org:resource" value="system" />
+      <string key="case_id" value="auth-rain-02" />
+      <string key="payload:id" value="auth-rain-02" />
+      <string key="payload:parameterId" value="cloudburst_data" />
+      <string key="payload:stationId" value="06180" />
+      <string key="payload:severity" value="0" />
+      <string key="payload:warning_level" value="None" />
+      <string key="payload:warning" value="None" />
+    </event>
+  </trace>
+</log>

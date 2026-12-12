@@ -3,9 +3,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 import xml.etree.ElementTree as ET
+import threading
+
 
 app = Flask(__name__)
 
+FILE_LOCK = threading.Lock()
 LOG_DIR = Path("/logs")
 LOG_DIR_WARN = Path("/logs/warnings")
 XES_DIR = Path("/XES")
@@ -156,21 +159,22 @@ def build_xes(events, xes_file):
 
 
 def append_event(event, path, path_xes):
-    try:
-        if path.exists():
-            with open(path, "r", encoding="utf-8") as f:
-                events = json.load(f)
-        else:
+    with FILE_LOCK:
+        try:
+            if path.exists():
+                with open(path, "r", encoding="utf-8") as f:
+                    events = json.load(f)
+            else:
+                events = []
+        except (json.JSONDecodeError, OSError):
             events = []
-    except (json.JSONDecodeError, OSError):
-        events = []
 
-    events.append(event)
-    write_json_store(events,path)
-    build_xes(events,path_xes)
+        events.append(event)
+        write_json_store(events, path)
+        build_xes(events, path_xes)
 
-    print(f"[XES] Logged event={event['event']} case_id={event['case_id']} ts={event['timestamp']}", flush=True)
-    return jsonify({"status": "logged", "xes_file": str(XES_FILE)}), 200
+        print(f"[XES] Logged event={event['event']} case_id={event['case_id']} ts={event['timestamp']}", flush=True)
+    return jsonify({"status": "logged", "xes_file": str(path_xes)}), 200
 
 
 @app.route("/log", methods=["POST"])
@@ -191,4 +195,4 @@ def log_event():
     return jsonify({"status": "logged"}), 200
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5010)
+    app.run(host="0.0.0.0", port=5010, threaded=True)

@@ -1,0 +1,64 @@
+[
+  {
+    "case_id": "auth-rain-02",
+    "event": "AuthorityDewarningNotified",
+    "timestamp": "2026-12-01T14:41:24.580590+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "authority": "BRS",
+      "notificationType": "DEWARNING",
+      "severity": 0,
+      "warning_level": "None",
+      "warning": "None"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "AuthorityDewarningNotified",
+    "timestamp": "2026-12-01T14:41:24.580872+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "authority": "RPLT",
+      "notificationType": "DEWARNING",
+      "severity": 0,
+      "warning_level": "None",
+      "warning": "None"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "AuthorityAckReceived",
+    "timestamp": "2026-12-01T14:41:24.679331+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "authority": "BRS",
+      "notificationType": "DEWARNING",
+      "warning_level": "None",
+      "warning": "None"
+    }
+  },
+  {
+    "case_id": "auth-rain-02",
+    "event": "AuthorityAckReceived",
+    "timestamp": "2026-12-01T14:41:24.715278+00:00",
+    "error": "",
+    "payload": {
+      "id": "auth-rain-02",
+      "parameterId": "cloudburst_data",
+      "stationId": "06180",
+      "authority": "RPLT",
+      "notificationType": "DEWARNING",
+      "warning_level": "None",
+      "warning": "None"
+    }
+  }
+]
