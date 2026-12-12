@@ -161,7 +161,7 @@
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_AddToKnowledge_di" bpmnElement="Activity_AddToKnowledge">
-        <dc:Bounds x="1240" y="220" width="100" height="80" />
+        <dc:Bounds x="1240" y="220" width="120" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_ResultsAvailable_di" bpmnElement="Event_ResultsAvailable">
@@ -177,9 +177,9 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DataStoreReference_Knowledge_di" bpmnElement="DataStoreReference_Knowledge">
-        <dc:Bounds x="1265" y="345" width="50" height="50" />
+        <dc:Bounds x="1275" y="345" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1245" y="402" width="90" height="27" />
+          <dc:Bounds x="1255" y="402" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_R1_di" bpmnElement="Flow_R1">
@@ -231,7 +231,7 @@
         <di:waypoint x="790" y="285" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_R11_di" bpmnElement="Flow_R11">
-        <di:waypoint x="1340" y="260" />
+        <di:waypoint x="1360" y="260" />
         <di:waypoint x="1402" y="260" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DataInputAssociation_ConductObs_di" bpmnElement="DataInputAssociation_ConductObs">
@@ -243,8 +243,8 @@
         <di:waypoint x="485" y="300" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DataOutputAssociation_Knowledge_di" bpmnElement="DataOutputAssociation_Knowledge">
-        <di:waypoint x="1290" y="300" />
-        <di:waypoint x="1290" y="345" />
+        <di:waypoint x="1300" y="300" />
+        <di:waypoint x="1300" y="345" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="MessageFlow_Manuscript_di" bpmnElement="MessageFlow_Manuscript">
         <di:waypoint x="910" y="220" />
