@@ -159,11 +159,13 @@ def receive_waterlevel_data():
 ################# AUTHORITY WARNINGS #########################
 
 AUTO_ACK_AUTHORITIES = os.getenv("AUTO_ACK_AUTHORITIES", "true").lower() == "true"
-MANUAL_ACK_STATION = os.getenv("MANUAL_ACK_STATION", "99999")
 
 def format_warning_category(severity: int) -> str:
     return f"Category {severity}" if severity > 0 else "None"
 
+# Simulate all user tasks immediately
+async def simulate_user_task(job: Job, **kwargs):
+    return {}
 
 @app.post("/authority_warning")
 def receive_authority_warning():
@@ -289,7 +291,7 @@ async def notify_authority(
     }
     await asyncio.to_thread(callback, event_id, event_name, payload=payload)
 
-    if AUTO_ACK_AUTHORITIES and station_id != MANUAL_ACK_STATION:
+    if AUTO_ACK_AUTHORITIES:
         if auth == "BRS":
             start_msg = "brs_msg_dewarn" if notif_type == "DEWARNING" else "brs_msg_warning"
         else:
@@ -388,6 +390,7 @@ async def deploy_and_work():
             channel = grpc.aio.insecure_channel(ZEEBE_ADDRESS)
             client = ZeebeClient(grpc_channel=channel)
             worker = ZeebeWorker(grpc_channel=channel)
+            worker.task(task_type="io.camunda.zeebe:userTask")(simulate_user_task)
             worker.task(
                 task_type="send-warning-internal",
                 variables_to_fetch=["id", "parameterId", "warning_level", "stationId"],

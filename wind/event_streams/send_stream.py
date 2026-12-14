@@ -39,16 +39,16 @@ test_data_waterlevel = [{'id': 'water1111-1111-9d2d-34c4-111111111111', 'waterle
                         {'id': 'water7777-20101-747rhfhc88ee', 'waterlevel': 136.0, 'stationId': '20101', 'area': 'Skagerrak/Limfjorden', 'parameterId': 'waterlevel_data'},
                         {'id': 'water8888-21009-747rhfhc88ee', 'waterlevel': 146.0, 'stationId': '20101', 'area': 'Skagerrak/Limfjorden', 'parameterId': 'waterlevel_data'},
                         {'id': 'water9999-21009-747rhfhc88ee', 'waterlevel': 164.0, 'stationId': '20101', 'area': 'Skagerrak/Limfjorden', 'parameterId': 'waterlevel_data'},
-                        {'id': 'water9999-21009-747rhfhc88ee', 'waterlevel': 4.0, 'stationId': '20101', 'area': 'Skagerrak/Limfjorden', 'parameterId': 'waterlevel_data'},
+                        {'id': 'water99991-21009-747rhfhc88ee', 'waterlevel': 4.0, 'stationId': '20101', 'area': 'Skagerrak/Limfjorden', 'parameterId': 'waterlevel_data'},
                         {'id': 'water1010-25149-747rhfhc88ee', 'waterlevel': 174.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
                         {'id': 'water1111-25149-747rhfhc88ee', 'waterlevel': 194.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
                         {'id': 'water1212-25149-747rhfhc88ee', 'waterlevel': 288.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
                         {'id': 'water1313-25149-747rhfhc88ee', 'waterlevel': 304.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
-                        {'id': 'water1313-25149-747rhfhc88ee', 'waterlevel': 4.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
-                        {'id': 'water1414-25149-747rhfhc88ee', 'waterlevel': 250.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'},
-                        {'id': 'water1515-25149-747rhfhc88ee', 'waterlevel': 392.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'},
-                        {'id': 'water1616-25149-747rhfhc88ee', 'waterlevel': 500.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'},
-                        {'id': 'water1717-25149-747rhfhc88ee', 'waterlevel': 200.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'}
+                        {'id': 'water1414-25149-747rhfhc88ee', 'waterlevel': 4.0, 'stationId': '21009', 'area': 'Vestkysten', 'parameterId': 'waterlevel_data'},
+                        {'id': 'water1515-25149-747rhfhc88ee', 'waterlevel': 250.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'},
+                        {'id': 'water1616-25149-747rhfhc88ee', 'waterlevel': 392.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'},
+                        {'id': 'water1717-25149-747rhfhc88ee', 'waterlevel': 500.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'},
+                        {'id': 'water1818-25149-747rhfhc88ee', 'waterlevel': 200.0, 'stationId': '25149', 'area': 'Vadehavet', 'parameterId': 'waterlevel_data'}
                         ]
 
 test_one = [{'id': 'ab5d26bf-7cd6-d557-bc9e-33619baaa0e3', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06180'},
@@ -67,8 +67,7 @@ test_data_authority_warning = [
     {'id': 'auth-wind-04', 'parameterId': 'wind_data', 'mean_wind_speed': 33.5, 'wind_gust': 39.0, 'stationId': '06183'},
     {'id': 'auth-rain-01', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06183'},
     {'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06183'},
-    
-    {'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 1.0, 'stationId': '06180'},
+    {'id': 'auth-rain-03', 'parameterId': 'cloudburst_data', 'rain': 1.0, 'stationId': '06180'},
 ]
 
 test_data_all = test_data_wind + test_data_cloudburst + test_data_snow + test_data_waterlevel + test_data_authority_warning
@@ -117,7 +116,7 @@ def data_generator(data_list):
         except (HTTPError, URLError, TimeoutError) as error:
             print(f"Error sending event: {error}")
             raise SystemExit(1)
-        time.sleep(0.5)
+        time.sleep(1)
         
 
 

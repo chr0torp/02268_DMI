@@ -101,20 +101,24 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=severity = 0</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_dewarn_done" sourceRef="CallActivity_notify_dewarning" targetRef="Event_0d9rzj9" />
-    <bpmn:scriptTask id="Activity_1qidydg" name="Draft Warning Update">
+    <bpmn:userTask id="Activity_1qidydg" name="Draft Warning Update">
       <bpmn:extensionElements>
-        <zeebe:script expression="=severity" resultVariable="prev_severity" />
+        <zeebe:ioMapping>
+          <zeebe:output source="=severity" target="prev_severity" />
+        </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_09dcmjz</bpmn:incoming>
       <bpmn:outgoing>Flow_0tjt938</bpmn:outgoing>
-    </bpmn:scriptTask>
-    <bpmn:scriptTask id="Activity_18qi5t4" name="Draft Warning Message">
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_18qi5t4" name="Draft Warning Message">
       <bpmn:extensionElements>
-        <zeebe:script expression="=severity" resultVariable="prev_severity" />
+        <zeebe:ioMapping>
+          <zeebe:output source="=severity" target="prev_severity" />
+        </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0bw7e5v</bpmn:incoming>
       <bpmn:outgoing>Flow_0cgcqip</bpmn:outgoing>
-    </bpmn:scriptTask>
+    </bpmn:userTask>
   </bpmn:process>
   <bpmn:process id="Process_authority_notification" name="Authority Notification Handshake" isExecutable="true">
     <bpmn:startEvent id="Event_handshake_start" name="Start Notification">
@@ -316,10 +320,10 @@
           <dc:Bounds x="1506" y="555" width="69" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1gzvsxc_di" bpmnElement="Activity_1qidydg">
+      <bpmndi:BPMNShape id="Activity_0yqkrc9_di" bpmnElement="Activity_1qidydg">
         <dc:Bounds x="920" y="390" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1qj897h_di" bpmnElement="Activity_18qi5t4">
+      <bpmndi:BPMNShape id="Activity_1rmnig5_di" bpmnElement="Activity_18qi5t4">
         <dc:Bounds x="430" y="490" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_07n2719_di" bpmnElement="Flow_07n2719">
