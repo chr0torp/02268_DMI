@@ -65,9 +65,10 @@ test_data_authority_warning = [
     {'id': 'auth-wind-02', 'parameterId': 'wind_data', 'mean_wind_speed': 21.5, 'wind_gust': 26.3, 'stationId': '06183'},
     {'id': 'auth-wind-03', 'parameterId': 'wind_data', 'mean_wind_speed': 22.0, 'wind_gust': 26.5, 'stationId': '06183'},
     {'id': 'auth-wind-04', 'parameterId': 'wind_data', 'mean_wind_speed': 33.5, 'wind_gust': 39.0, 'stationId': '06183'},
-    {'id': 'auth-wind-05', 'parameterId': 'wind_data', 'mean_wind_speed': 4.0, 'wind_gust': 6.0, 'stationId': '06183'},
-    {'id': 'auth-rain-01', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06180'},
-    {'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06180'},
+    {'id': 'auth-rain-01', 'parameterId': 'cloudburst_data', 'rain': 30.0, 'stationId': '06183'},
+    {'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 0.0, 'stationId': '06183'},
+    
+    {'id': 'auth-rain-02', 'parameterId': 'cloudburst_data', 'rain': 1.0, 'stationId': '06180'},
 ]
 
 test_data_all = test_data_wind + test_data_cloudburst + test_data_snow + test_data_waterlevel + test_data_authority_warning
@@ -117,7 +118,7 @@ def data_generator(data_list):
             print(f"Error sending event: {error}")
             raise SystemExit(1)
         time.sleep(0.5)
-    
+        
 
 
 def data_showof(data_list):

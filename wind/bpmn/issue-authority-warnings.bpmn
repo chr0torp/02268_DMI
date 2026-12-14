@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="6fa9222" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="31908a5" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_1r7egas">
     <bpmn:participant id="Participant_14mqv5r" name="DMI - Issue Authority Warnings" processRef="Process_authority_warning" />
     <bpmn:participant id="Participant_notification_handshake" name="DMI - Authority Notification Handshake" processRef="Process_authority_notification" />
@@ -79,14 +79,6 @@
     <bpmn:endEvent id="Event_0d9rzj9" name="Dewarning Acknowledged">
       <bpmn:incoming>Flow_dewarn_done</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:manualTask id="Activity_1qidydg" name="Draft Warning Update">
-      <bpmn:incoming>Flow_09dcmjz</bpmn:incoming>
-      <bpmn:outgoing>Flow_0tjt938</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:manualTask id="Activity_18qi5t4" name="Draft Warning Message">
-      <bpmn:incoming>Flow_0bw7e5v</bpmn:incoming>
-      <bpmn:outgoing>Flow_0cgcqip</bpmn:outgoing>
-    </bpmn:manualTask>
     <bpmn:sequenceFlow id="Flow_07n2719" sourceRef="StartEvent_1" targetRef="Gateway_16nd7gc" />
     <bpmn:sequenceFlow id="Flow_0bw7e5v" name="Yes" sourceRef="Gateway_16nd7gc" targetRef="Activity_18qi5t4">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=severity &gt;= 1</bpmn:conditionExpression>
@@ -109,6 +101,20 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=severity = 0</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_dewarn_done" sourceRef="CallActivity_notify_dewarning" targetRef="Event_0d9rzj9" />
+    <bpmn:scriptTask id="Activity_1qidydg" name="Draft Warning Update">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=severity" resultVariable="prev_severity" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_09dcmjz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0tjt938</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="Activity_18qi5t4" name="Draft Warning Message">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=severity" resultVariable="prev_severity" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0bw7e5v</bpmn:incoming>
+      <bpmn:outgoing>Flow_0cgcqip</bpmn:outgoing>
+    </bpmn:scriptTask>
   </bpmn:process>
   <bpmn:process id="Process_authority_notification" name="Authority Notification Handshake" isExecutable="true">
     <bpmn:startEvent id="Event_handshake_start" name="Start Notification">
@@ -196,14 +202,14 @@
     <bpmn:sequenceFlow id="Flow_0pnsxu8" sourceRef="Gateway_015zxms" targetRef="Activity_1rdgpj3" />
     <bpmn:sequenceFlow id="Flow_1h4irwu" sourceRef="Activity_1rdgpj3" targetRef="Event_0wpb7uf" />
     <bpmn:sequenceFlow id="Flow_brs_to_ack_dw" sourceRef="Event_1tzlfg3" targetRef="Activity_brs_ack_dewarn" />
-    <bpmn:manualTask id="Activity_0xkb38r" name="Assess Equipment and Resources">
+    <bpmn:task id="Activity_0xkb38r" name="Assess Equipment and Resources">
       <bpmn:incoming>Flow_0ynhcek</bpmn:incoming>
       <bpmn:outgoing>Flow_0gp0ai8</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:manualTask id="Activity_1rdgpj3" name="Advise Local Rescue Services">
+    </bpmn:task>
+    <bpmn:task id="Activity_1rdgpj3" name="Advise Local Rescue Services">
       <bpmn:incoming>Flow_0pnsxu8</bpmn:incoming>
       <bpmn:outgoing>Flow_1h4irwu</bpmn:outgoing>
-    </bpmn:manualTask>
+    </bpmn:task>
   </bpmn:process>
   <bpmn:process id="Process_RLPT_Warning_Handling" name="RLPT Warning Handling" isExecutable="true">
     <bpmn:laneSet id="LaneSet_0zhxphm">
@@ -229,18 +235,18 @@
     <bpmn:endEvent id="Event_13hzinw" name="Police Alert Dispatched">
       <bpmn:incoming>Flow_1cc8nb4</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:manualTask id="Activity_1w3glcn" name="Inform Police Districts">
-      <bpmn:incoming>Flow_0ply9uo</bpmn:incoming>
-      <bpmn:outgoing>Flow_1gb6y9z</bpmn:outgoing>
-    </bpmn:manualTask>
-    <bpmn:manualTask id="Activity_11uovjl" name="Inform Municipalities">
-      <bpmn:incoming>Flow_1gb6y9z</bpmn:incoming>
-      <bpmn:outgoing>Flow_1cc8nb4</bpmn:outgoing>
-    </bpmn:manualTask>
     <bpmn:sequenceFlow id="Flow_rplt_to_ack" sourceRef="Event_174tka7" targetRef="Activity_rplt_ack" />
     <bpmn:sequenceFlow id="Flow_0ply9uo" sourceRef="Activity_rplt_ack" targetRef="Activity_1w3glcn" />
     <bpmn:sequenceFlow id="Flow_1cc8nb4" sourceRef="Activity_11uovjl" targetRef="Event_13hzinw" />
     <bpmn:sequenceFlow id="Flow_1gb6y9z" sourceRef="Activity_1w3glcn" targetRef="Activity_11uovjl" />
+    <bpmn:task id="Activity_1w3glcn" name="Inform Police Districts">
+      <bpmn:incoming>Flow_0ply9uo</bpmn:incoming>
+      <bpmn:outgoing>Flow_1gb6y9z</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_11uovjl" name="Inform Municipalities">
+      <bpmn:incoming>Flow_1gb6y9z</bpmn:incoming>
+      <bpmn:outgoing>Flow_1cc8nb4</bpmn:outgoing>
+    </bpmn:task>
   </bpmn:process>
   <bpmn:message id="Message_39r6t9v" name="msg_weather_event" />
   <bpmn:message id="Message_05snil8" name="msg_weather_update">
@@ -310,10 +316,10 @@
           <dc:Bounds x="1506" y="555" width="69" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1gcykux_di" bpmnElement="Activity_1qidydg">
+      <bpmndi:BPMNShape id="Activity_1gzvsxc_di" bpmnElement="Activity_1qidydg">
         <dc:Bounds x="920" y="390" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0dhowg5_di" bpmnElement="Activity_18qi5t4">
+      <bpmndi:BPMNShape id="Activity_1qj897h_di" bpmnElement="Activity_18qi5t4">
         <dc:Bounds x="430" y="490" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_07n2719_di" bpmnElement="Flow_07n2719">
@@ -479,10 +485,10 @@
       <bpmndi:BPMNShape id="Activity_brs_ack_dewarn_di" bpmnElement="Activity_brs_ack_dewarn">
         <dc:Bounds x="2350" y="210" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0bwgdqg_di" bpmnElement="Activity_0xkb38r">
+      <bpmndi:BPMNShape id="Activity_0m951wz_di" bpmnElement="Activity_0xkb38r">
         <dc:Bounds x="2430" y="100" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_19uvvs0_di" bpmnElement="Activity_1rdgpj3">
+      <bpmndi:BPMNShape id="Activity_0jyrdno_di" bpmnElement="Activity_1rdgpj3">
         <dc:Bounds x="2770" y="100" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_brs_to_ack_w_di" bpmnElement="Flow_brs_to_ack_w">
@@ -535,10 +541,10 @@
           <dc:Bounds x="2890" y="820" width="56" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0edbel6_di" bpmnElement="Activity_1w3glcn">
+      <bpmndi:BPMNShape id="Activity_02rpj4j_di" bpmnElement="Activity_1w3glcn">
         <dc:Bounds x="2440" y="755" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_15fykze_di" bpmnElement="Activity_11uovjl">
+      <bpmndi:BPMNShape id="Activity_0m3v7wc_di" bpmnElement="Activity_11uovjl">
         <dc:Bounds x="2670" y="755" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_rplt_to_ack_di" bpmnElement="Flow_rplt_to_ack">

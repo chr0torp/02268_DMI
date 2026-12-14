@@ -281,4 +281,5 @@ $RECYCLE.BIN/
 
 *.env
 
-# End of https://www.toptal.com/developers/gitignore/api/macos,windows,visualstudiocode,python,java
+# End of https://www.toptal.com/developers/gitignore/api/macos,windows,visualstudiocode,python,javawind/logging_service/XES/
+wind/logging_service/logs/

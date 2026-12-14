@@ -177,7 +177,6 @@ def receive_authority_warning():
             **payload,
             "stationId": station_id,
             "severity": severity,
-            "prev_severity": severity,
             "warning_level": format_warning_category(severity),
         }
         callback(event_id, "AuthorityWeatherEventReceived", payload=variables)
