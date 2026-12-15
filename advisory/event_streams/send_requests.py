@@ -1,19 +1,3 @@
-"""Play the ministry and the scientific journal by sending events to Siddhi.
-
-One step at a time:
-    python send_requests.py request REQ-001 sea_level_rise
-    python send_requests.py request REQ-002 urban_heat --deadline PT10S --analysis 20
-    python send_requests.py confirm REQ-001
-    python send_requests.py research RP-001 drought --title "Drought trends in Denmark"
-    python send_requests.py review RP-001 revise        # accepted | revise | rejected
-
-The whole story (takes about a minute):
-    python send_requests.py demo
-
-Watch the processes in Operate: http://localhost:8081/operate
-Refused commands show up as "ADVISORY PROBLEM" in the siddhi runtime logs.
-"""
-
 import argparse
 import json
 import time

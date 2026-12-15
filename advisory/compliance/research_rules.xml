@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="Funded" role="Research" description="Research project funded" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Write" role="Research" description="Write manuscript" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:nesting id="Work" role="Research work" description="">
+      <dcr:event id="Conduct" role="Research" description="Conduct scientific research" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Forecast" role="Research" description="Forecast climate trends" included="true" executed="false" pending="false" enabled="false" />
+    </dcr:nesting>
+    <dcr:nesting id="Review" role="Peer review" description="">
+      <dcr:event id="Submit" role="Research" description="Submit manuscript to journal" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Decision" role="Research" description="Review decision received" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Revise" role="Research" description="Revise manuscript or choose new journal" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="AddKB" role="Research" description="Add published paper to knowledge base" included="true" executed="false" pending="false" enabled="false" />
+    </dcr:nesting>
+    <dcr:relation id="Rel_1" type="condition" sourceRef="Funded" targetRef="Work" />
+    <dcr:relation id="Rel_2" type="condition" sourceRef="Work" targetRef="Write" />
+    <dcr:relation id="Rel_3" type="condition" sourceRef="Write" targetRef="Submit" />
+    <dcr:relation id="Rel_4" type="condition" sourceRef="Submit" targetRef="Decision" />
+    <dcr:relation id="Rel_5" type="response" sourceRef="Submit" targetRef="Decision" />
+    <dcr:relation id="Rel_6" type="condition" sourceRef="Decision" targetRef="Revise" />
+    <dcr:relation id="Rel_7" type="response" sourceRef="Revise" targetRef="Submit" />
+    <dcr:relation id="Rel_8" type="condition" sourceRef="Decision" targetRef="AddKB" />
+    <dcr:relation id="Rel_9" type="milestone" sourceRef="Decision" targetRef="AddKB" />
+    <dcr:relation id="Rel_10" type="milestone" sourceRef="Submit" targetRef="AddKB" />
+    <dcr:relation id="Rel_11" type="exclude" sourceRef="AddKB" targetRef="Review" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="Rel_1_di" boardElement="Rel_1">
+        <dcrDi:waypoint x="170" y="375" />
+        <dcrDi:waypoint x="220" y="375" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_2_di" boardElement="Rel_2">
+        <dcrDi:waypoint x="580" y="375" />
+        <dcrDi:waypoint x="650" y="375" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_3_di" boardElement="Rel_3">
+        <dcrDi:waypoint x="780" y="375" />
+        <dcrDi:waypoint x="870" y="375" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_4_di" boardElement="Rel_4">
+        <dcrDi:waypoint x="1000" y="355" />
+        <dcrDi:waypoint x="1080" y="355" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_5_di" boardElement="Rel_5">
+        <dcrDi:waypoint x="1000" y="395" />
+        <dcrDi:waypoint x="1080" y="395" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_6_di" boardElement="Rel_6">
+        <dcrDi:waypoint x="1145" y="450" />
+        <dcrDi:waypoint x="1145" y="530" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_7_di" boardElement="Rel_7">
+        <dcrDi:waypoint x="1080" y="605" />
+        <dcrDi:waypoint x="935" y="605" />
+        <dcrDi:waypoint x="935" y="450" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_8_di" boardElement="Rel_8">
+        <dcrDi:waypoint x="1210" y="355" />
+        <dcrDi:waypoint x="1290" y="355" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_9_di" boardElement="Rel_9">
+        <dcrDi:waypoint x="1210" y="395" />
+        <dcrDi:waypoint x="1290" y="395" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_10_di" boardElement="Rel_10">
+        <dcrDi:waypoint x="935" y="300" />
+        <dcrDi:waypoint x="935" y="240" />
+        <dcrDi:waypoint x="1355" y="240" />
+        <dcrDi:waypoint x="1355" y="300" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_11_di" boardElement="Rel_11">
+        <dcrDi:waypoint x="1355" y="450" />
+        <dcrDi:waypoint x="1355" y="620" />
+        <dcrDi:waypoint x="1450" y="620" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="Funded_di" boardElement="Funded">
+        <dc:Bounds x="40" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Conduct_di" boardElement="Conduct">
+        <dc:Bounds x="250" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Forecast_di" boardElement="Forecast">
+        <dc:Bounds x="420" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Write_di" boardElement="Write">
+        <dc:Bounds x="650" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Submit_di" boardElement="Submit">
+        <dc:Bounds x="870" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Decision_di" boardElement="Decision">
+        <dc:Bounds x="1080" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Revise_di" boardElement="Revise">
+        <dc:Bounds x="1080" y="530" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="AddKB_di" boardElement="AddKB">
+        <dc:Bounds x="1290" y="300" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Work_di" boardElement="Work">
+        <dc:Bounds x="220" y="250" width="360" height="230" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Review_di" boardElement="Review">
+        <dc:Bounds x="840" y="180" width="610" height="530" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>

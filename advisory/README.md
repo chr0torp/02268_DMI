@@ -93,7 +93,46 @@ The knowledge base and the mandate topics are kept in memory in `deployer/app.py
 
 ## Logs
 
-`logging_service/XES/` gets one XES file per process (`advisory`, `research`, `klimastatus`) per run. Event names are the BPMN element names, and `org:resource` is the lane (Advisory / Research), so the logs can be loaded straight into a process-mining tool and checked against the models.
+`logging_service/XES/` gets one XES file per process (`advisory`, `research`, `klimastatus`) per run. Event names are the BPMN element names, and the lane (Advisory / Research) is stored both as `org:resource` and as `role`, so the logs can be loaded straight into a process-mining tool and checked against the models.
+
+---
+
+## Compliance check (Process DoCtoR)
+
+`compliance/` holds two DCR graphs with the rules the logs must follow, in the Process DoCtoR editor format (figures in `report/*_compliance.png`). Process DoCtoR matches log events to the graph by label and role, so the labels are the BPMN element names and the roles are the lanes.
+
+| Rule | Meaning | DCR relations |
+|---|---|---|
+| A1 | Every request is assessed before it is declined or answered | Advice request received →• and •→ Assess request; Assess request →• Request declined / referred and →• the group *Answer request* |
+| A2 | A request is either declined or answered, not both | Propose scope and deadline →% Request declined / referred; Request declined / referred →% *Answer request* |
+| A3 | No analysis or advice work before the ministry has confirmed scope and deadline | Propose scope and deadline →• Scope & deadline confirmed →• Perform targeted analysis, Summarise preliminary results and Prepare advice |
+| A4 | No advice is sent before its latest version has passed Quality-check and sign off | Prepare advice →• and •→ Quality-check and sign off; Quality-check and sign off →• and →◇ Advice sent |
+| A5 | Advice that has been agreed must be sent | Scope & deadline confirmed •→ Advice sent |
+| A6 | Advice is sent once, and then the case is closed | Advice sent →% *Answer request* |
+| R1 | Research is only done in a funded project | Research project funded →• the group *Research work* |
+| R2 | Only a manuscript based on finished research and forecasts is submitted | *Research work* →• Write manuscript →• Submit manuscript to journal |
+| R3 | Every submission gets a review decision, and decisions only follow submissions | Submit manuscript to journal →• and •→ Review decision received |
+| R4 | Only peer-reviewed versions enter the knowledge base | Review decision received →• and →◇ Add published paper to knowledge base; Submit manuscript to journal →◇ Add published paper to knowledge base |
+| R5 | Revision only follows a decision, and a revised manuscript is resubmitted | Review decision received →• Revise manuscript or choose new journal •→ Submit manuscript to journal |
+| R6 | Once the paper is in the knowledge base, the project is closed | Add published paper to knowledge base →% the group *Peer review* |
+
+Build the logs to check:
+
+```bash
+python compliance/make_logs.py              # latest run in logging_service/logs
+python compliance/make_logs.py 261129_164845
+```
+
+This writes, next to the graphs:
+
+- `advisory_log.xes` and `research_log.xes`: the traces of the run.
+- `advisory_violations.xes` and `research_violations.xes`: one made-up trace per way of breaking a rule (named after the rule), to show that the check catches them.
+
+The XES files from a new run in `logging_service/XES/` can also be checked directly.
+
+To check, open Conformance Checking on processdoctor.compute.dtu.dk, load `advisory_rules.xml` with `advisory_log.xes` (or `research_rules.xml` with `research_log.xes`), and press Check! in the normal (not alignment) view. All traces of the 29 November run should conform, and every trace in the violation logs should fail.
+
+The graphs only see which steps happened, not their outcome: if a quality check rejected the advice and it was sent anyway, the log would look the same as after an approval. The same holds for review decisions. What the graphs do catch is advice or a manuscript that is changed after its check without being checked again. The Klimastatus log has two steps per trace and is not checked.
 
 To stop the stack:
 

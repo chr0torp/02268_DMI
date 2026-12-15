@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="Received" role="Advisory" description="Advice request received" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Assess" role="Advisory" description="Assess request" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Declined" role="Advisory" description="Request declined / referred" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:nesting id="Answer" role="Answer request" description="">
+      <dcr:event id="Propose" role="Advisory" description="Propose scope and deadline" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Confirmed" role="Advisory" description="Scope &amp; deadline confirmed" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Analysis" role="Research" description="Perform targeted analysis" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Summarise" role="Research" description="Summarise preliminary results" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Prepare" role="Advisory" description="Prepare advice" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="QC" role="Advisory" description="Quality-check and sign off" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Sent" role="Advisory" description="Advice sent" included="true" executed="false" pending="false" enabled="false" />
+    </dcr:nesting>
+    <dcr:relation id="Rel_1" type="condition" sourceRef="Received" targetRef="Assess" />
+    <dcr:relation id="Rel_2" type="response" sourceRef="Received" targetRef="Assess" />
+    <dcr:relation id="Rel_3" type="condition" sourceRef="Assess" targetRef="Declined" />
+    <dcr:relation id="Rel_4" type="condition" sourceRef="Assess" targetRef="Answer" />
+    <dcr:relation id="Rel_5" type="exclude" sourceRef="Propose" targetRef="Declined" />
+    <dcr:relation id="Rel_6" type="exclude" sourceRef="Declined" targetRef="Answer" />
+    <dcr:relation id="Rel_7" type="condition" sourceRef="Propose" targetRef="Confirmed" />
+    <dcr:relation id="Rel_8" type="condition" sourceRef="Confirmed" targetRef="Analysis" />
+    <dcr:relation id="Rel_9" type="condition" sourceRef="Confirmed" targetRef="Summarise" />
+    <dcr:relation id="Rel_10" type="condition" sourceRef="Confirmed" targetRef="Prepare" />
+    <dcr:relation id="Rel_11" type="response" sourceRef="Confirmed" targetRef="Sent" />
+    <dcr:relation id="Rel_12" type="condition" sourceRef="Prepare" targetRef="QC" />
+    <dcr:relation id="Rel_13" type="response" sourceRef="Prepare" targetRef="QC" />
+    <dcr:relation id="Rel_14" type="condition" sourceRef="QC" targetRef="Sent" />
+    <dcr:relation id="Rel_15" type="milestone" sourceRef="QC" targetRef="Sent" />
+    <dcr:relation id="Rel_16" type="exclude" sourceRef="Sent" targetRef="Answer" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="Rel_1_di" boardElement="Rel_1">
+        <dcrDi:waypoint x="170" y="395" />
+        <dcrDi:waypoint x="240" y="395" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_2_di" boardElement="Rel_2">
+        <dcrDi:waypoint x="170" y="435" />
+        <dcrDi:waypoint x="240" y="435" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_3_di" boardElement="Rel_3">
+        <dcrDi:waypoint x="305" y="490" />
+        <dcrDi:waypoint x="305" y="600" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_4_di" boardElement="Rel_4">
+        <dcrDi:waypoint x="370" y="415" />
+        <dcrDi:waypoint x="430" y="415" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_5_di" boardElement="Rel_5">
+        <dcrDi:waypoint x="535" y="490" />
+        <dcrDi:waypoint x="535" y="675" />
+        <dcrDi:waypoint x="370" y="675" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_6_di" boardElement="Rel_6">
+        <dcrDi:waypoint x="370" y="720" />
+        <dcrDi:waypoint x="1015" y="720" />
+        <dcrDi:waypoint x="1015" y="630" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_7_di" boardElement="Rel_7">
+        <dcrDi:waypoint x="600" y="415" />
+        <dcrDi:waypoint x="660" y="415" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_8_di" boardElement="Rel_8">
+        <dcrDi:waypoint x="790" y="370" />
+        <dcrDi:waypoint x="820" y="370" />
+        <dcrDi:waypoint x="820" y="305" />
+        <dcrDi:waypoint x="860" y="305" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_9_di" boardElement="Rel_9">
+        <dcrDi:waypoint x="790" y="460" />
+        <dcrDi:waypoint x="820" y="460" />
+        <dcrDi:waypoint x="820" y="525" />
+        <dcrDi:waypoint x="860" y="525" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_10_di" boardElement="Rel_10">
+        <dcrDi:waypoint x="790" y="415" />
+        <dcrDi:waypoint x="1060" y="415" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_11_di" boardElement="Rel_11">
+        <dcrDi:waypoint x="725" y="340" />
+        <dcrDi:waypoint x="725" y="210" />
+        <dcrDi:waypoint x="1505" y="210" />
+        <dcrDi:waypoint x="1505" y="340" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_12_di" boardElement="Rel_12">
+        <dcrDi:waypoint x="1190" y="395" />
+        <dcrDi:waypoint x="1250" y="395" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_13_di" boardElement="Rel_13">
+        <dcrDi:waypoint x="1190" y="435" />
+        <dcrDi:waypoint x="1250" y="435" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_14_di" boardElement="Rel_14">
+        <dcrDi:waypoint x="1380" y="395" />
+        <dcrDi:waypoint x="1440" y="395" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_15_di" boardElement="Rel_15">
+        <dcrDi:waypoint x="1380" y="435" />
+        <dcrDi:waypoint x="1440" y="435" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_16_di" boardElement="Rel_16">
+        <dcrDi:waypoint x="1505" y="490" />
+        <dcrDi:waypoint x="1505" y="580" />
+        <dcrDi:waypoint x="1600" y="580" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="Received_di" boardElement="Received">
+        <dc:Bounds x="40" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Assess_di" boardElement="Assess">
+        <dc:Bounds x="240" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Declined_di" boardElement="Declined">
+        <dc:Bounds x="240" y="600" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Propose_di" boardElement="Propose">
+        <dc:Bounds x="470" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Confirmed_di" boardElement="Confirmed">
+        <dc:Bounds x="660" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Analysis_di" boardElement="Analysis">
+        <dc:Bounds x="860" y="230" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Summarise_di" boardElement="Summarise">
+        <dc:Bounds x="860" y="450" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Prepare_di" boardElement="Prepare">
+        <dc:Bounds x="1060" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="QC_di" boardElement="QC">
+        <dc:Bounds x="1250" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Sent_di" boardElement="Sent">
+        <dc:Bounds x="1440" y="340" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Answer_di" boardElement="Answer">
+        <dc:Bounds x="430" y="160" width="1170" height="470" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>

@@ -1,11 +1,3 @@
-"""Logging service for the advisory stack.
-
-Receives every completed step from Siddhi and writes one JSON event store and
-one XES log per process (advisory, research, klimastatus), so each log can be
-loaded into a process-mining tool on its own. The lane that did the step is
-stored as org:resource.
-"""
-
 import json
 import threading
 import xml.etree.ElementTree as ET
@@ -89,6 +81,8 @@ def build_xes(events, xes_file):
             ET.SubElement(event_el, "string", {"key": "concept:name", "value": event["event"]})
             ET.SubElement(event_el, "date", {"key": "time:timestamp", "value": event["timestamp"]})
             ET.SubElement(event_el, "string", {"key": "org:resource", "value": event["role"]})
+            # Process DoCtoR checks this against the event's role in the compliance graphs
+            ET.SubElement(event_el, "string", {"key": "role", "value": event["role"]})
             for key, value in (event.get("payload") or {}).items():
                 if value is not None:
                     ET.SubElement(event_el, "string", {"key": f"payload:{key}", "value": str(value)})
@@ -123,8 +117,4 @@ def log_event():
 
 
 if __name__ == "__main__":
-    # Siddhi's HTTP sink keeps connections open and reuses them. Flask's dev
-    # server sometimes closes them without answering, and Siddhi then drops
-    # events while it reconnects, so the log misses steps. waitress handles
-    # keep-alive connections properly.
     serve(app, host="0.0.0.0", port=5010, threads=8)

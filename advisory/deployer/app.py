@@ -1,14 +1,3 @@
-"""Communication service for the advisory stack.
-
-Deploys advisory.bpmn and research.bpmn to Zeebe, receives commands from Siddhi
-over HTTP, and runs the job workers for the service tasks, send tasks and
-message end events. Every step reports back to Siddhi (/middleman), which
-forwards it to the logging service (JSON + XES).
-
-Event names in the callbacks are the BPMN element names, so the XES log can be
-checked against the models.
-"""
-
 import asyncio
 import json
 import os
@@ -29,11 +18,8 @@ BPMN_FILES = [
 ]
 SIDDHI_CALLBACK_URL = os.getenv("SIDDHI_CALLBACK_URL", "http://siddhi:7072/middleman")
 
-# How long Zeebe keeps a published message if nothing is waiting for it yet
 MESSAGE_TTL_MS = 60_000
 
-# Topics DMI advises on as the government's climate-science adviser.
-# Anything else (e.g. energy prices) is declined or referred.
 MANDATE_TOPICS = {
     "sea_level_rise",
     "extreme_rain",
@@ -45,9 +31,6 @@ MANDATE_TOPICS = {
     "wind_climate",
 }
 
-# Stands in for the "Climate knowledge base" data store. The research process
-# adds a topic when a paper on it is accepted. Kept in memory, so it resets
-# when the container restarts.
 KNOWLEDGE_BASE = {
     "sea_level_rise": "Klimaatlas sea-level projections and IPCC AR6",
     "extreme_rain": "Klimaatlas extreme precipitation statistics",
@@ -393,9 +376,6 @@ async def deploy_and_work():
 
 
 def serve_http():
-    # Siddhi's HTTP sink keeps connections open and reuses them. Flask's dev
-    # server sometimes closes them without answering, and Siddhi then drops
-    # commands while it reconnects. waitress handles keep-alive properly.
     serve(app, host="0.0.0.0", port=5001, threads=8)
 
 
