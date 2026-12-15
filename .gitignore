@@ -283,3 +283,6 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,windows,visualstudiocode,python,javawind/logging_service/XES/
 wind/logging_service/logs/
+wind/logging_service/XES/
+equipment/logging_service/XES/
+advisory/logging_service/logs/
