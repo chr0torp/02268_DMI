@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<log xes.version="2.0" xes.features="nested-attributes" openxes.version="1.0RC7">
+  <extension name="concept" prefix="concept" uri="http://www.xes-standard.org/concept.xesext" />
+  <extension name="time" prefix="time" uri="http://www.xes-standard.org/time.xesext" />
+  <extension name="org" prefix="org" uri="http://www.xes-standard.org/org.xesext" />
+  <global scope="trace">
+    <string key="concept:name" value="name" />
+  </global>
+  <global scope="event">
+    <string key="concept:name" value="name" />
+    <date key="time:timestamp" value="2024-01-01T00:00:00.000+00:00" />
+    <string key="org:resource" value="resource" />
+  </global>
+  <classifier name="Event Name" keys="concept:name" />
+  <trace>
+    <string key="concept:name" value="2115930" />
+    <event>
+      <string key="concept:name" value="Detect missing data" />
+      <string key="event_id" value="DetectMissing" />
+      <string key="role" value="CEP Monitor" />
+      <date key="time:timestamp" value="2026-12-13T14:41:09.725028+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['CEPAlarms', 'DetectMissing', 'FlagSuspect', 'RegisterFault']" />
+      <string key="payload:status" value="success" />
+    </event>
+    <event>
+      <string key="concept:name" value="Register fault ticket" />
+      <string key="event_id" value="RegisterFault" />
+      <string key="role" value="IT Support" />
+      <date key="time:timestamp" value="2026-12-13T14:41:31.250453+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['CEPAlarms', 'DetectMissing', 'FlagSuspect', 'OutOfService', 'RegisterFault', 'Repair']" />
+      <string key="payload:status" value="success" />
+    </event>
+    <event>
+      <string key="concept:name" value="Take station out of service" />
+      <string key="event_id" value="OutOfService" />
+      <string key="role" value="IT Support" />
+      <date key="time:timestamp" value="2026-12-13T14:41:33.858713+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['OutOfService', 'RegisterFault', 'Repair']" />
+      <string key="payload:status" value="success" />
+    </event>
+    <event>
+      <string key="concept:name" value="Repair instrument" />
+      <string key="event_id" value="Repair" />
+      <string key="role" value="Field Technician" />
+      <date key="time:timestamp" value="2026-12-13T14:41:36.400274+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['OutOfService', 'RegisterFault', 'Repair', 'Verify']" />
+      <string key="payload:status" value="success" />
+    </event>
+    <event>
+      <string key="concept:name" value="Verify data" />
+      <string key="event_id" value="Verify" />
+      <string key="role" value="Climatologist" />
+      <date key="time:timestamp" value="2026-12-13T14:41:38.828319+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['OutOfService', 'Reactivate', 'RegisterFault', 'Repair', 'Verify']" />
+      <string key="payload:status" value="success" />
+    </event>
+    <event>
+      <string key="concept:name" value="Reactivate station" />
+      <string key="event_id" value="Reactivate" />
+      <string key="role" value="IT Support" />
+      <date key="time:timestamp" value="2026-12-13T14:41:41.420451+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['CEPAlarms', 'CloseTicket', 'DetectMissing', 'FlagSuspect', 'OutOfService', 'RegisterFault', 'Repair', 'Verify']" />
+      <string key="payload:status" value="success" />
+    </event>
+    <event>
+      <string key="concept:name" value="Close fault ticket" />
+      <string key="event_id" value="CloseTicket" />
+      <string key="role" value="IT Support" />
+      <date key="time:timestamp" value="2026-12-13T14:41:43.949477+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06183" />
+      <string key="case_id" value="2115930" />
+      <string key="payload:enabledEvents" value="['CEPAlarms', 'CloseTicket', 'DetectMissing', 'FlagSuspect', 'OutOfService', 'RegisterFault', 'Repair', 'Verify']" />
+      <string key="payload:status" value="success" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="2115926" />
+    <event>
+      <string key="concept:name" value="Flag suspect value" />
+      <string key="event_id" value="FlagSuspect" />
+      <string key="role" value="CEP Monitor" />
+      <date key="time:timestamp" value="2026-12-13T14:41:10.357194+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06180" />
+      <string key="case_id" value="2115926" />
+      <string key="payload:enabledEvents" value="['CEPAlarms', 'DetectMissing', 'FlagSuspect', 'RegisterFault']" />
+      <string key="payload:status" value="success" />
+    </event>
+  </trace>
+  <trace>
+    <string key="concept:name" value="2115927" />
+    <event>
+      <string key="concept:name" value="Flag suspect value" />
+      <string key="event_id" value="FlagSuspect" />
+      <string key="role" value="CEP Monitor" />
+      <date key="time:timestamp" value="2026-12-13T14:41:15.401506+00:00" />
+      <string key="org:resource" value="microservice" />
+      <string key="order_id" value="06041" />
+      <string key="case_id" value="2115927" />
+      <string key="payload:enabledEvents" value="['CEPAlarms', 'DetectMissing', 'FlagSuspect', 'RegisterFault']" />
+      <string key="payload:status" value="success" />
+    </event>
+  </trace>
+</log>

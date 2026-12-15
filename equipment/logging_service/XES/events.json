@@ -1,0 +1,165 @@
+[
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "DetectMissing",
+    "timestamp": "2026-12-13T14:41:09.725028+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "CEPAlarms",
+        "DetectMissing",
+        "FlagSuspect",
+        "RegisterFault"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115926",
+    "order_id": "06180",
+    "event": "FlagSuspect",
+    "timestamp": "2026-12-13T14:41:10.357194+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "CEPAlarms",
+        "DetectMissing",
+        "FlagSuspect",
+        "RegisterFault"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115927",
+    "order_id": "06041",
+    "event": "FlagSuspect",
+    "timestamp": "2026-12-13T14:41:15.401506+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "CEPAlarms",
+        "DetectMissing",
+        "FlagSuspect",
+        "RegisterFault"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "RegisterFault",
+    "timestamp": "2026-12-13T14:41:31.250453+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "CEPAlarms",
+        "DetectMissing",
+        "FlagSuspect",
+        "OutOfService",
+        "RegisterFault",
+        "Repair"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "OutOfService",
+    "timestamp": "2026-12-13T14:41:33.858713+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "OutOfService",
+        "RegisterFault",
+        "Repair"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "Repair",
+    "timestamp": "2026-12-13T14:41:36.400274+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "OutOfService",
+        "RegisterFault",
+        "Repair",
+        "Verify"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "Verify",
+    "timestamp": "2026-12-13T14:41:38.828319+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "OutOfService",
+        "Reactivate",
+        "RegisterFault",
+        "Repair",
+        "Verify"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "Reactivate",
+    "timestamp": "2026-12-13T14:41:41.420451+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "CEPAlarms",
+        "CloseTicket",
+        "DetectMissing",
+        "FlagSuspect",
+        "OutOfService",
+        "RegisterFault",
+        "Repair",
+        "Verify"
+      ],
+      "status": "success"
+    }
+  },
+  {
+    "case_id": "2115930",
+    "order_id": "06183",
+    "event": "CloseTicket",
+    "timestamp": "2026-12-13T14:41:43.949477+00:00",
+    "role": "microservice",
+    "error": "",
+    "payload": {
+      "enabledEvents": [
+        "CEPAlarms",
+        "CloseTicket",
+        "DetectMissing",
+        "FlagSuspect",
+        "OutOfService",
+        "RegisterFault",
+        "Repair",
+        "Verify"
+      ],
+      "status": "success"
+    }
+  }
+]

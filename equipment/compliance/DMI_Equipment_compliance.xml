@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="RegisterFault" role="IT Support" description="Register fault ticket" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="CloseTicket" role="IT Support" description="Close fault ticket" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="OutOfService" role="IT Support" description="Take station out of service" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Repair" role="Field Technician" description="Repair instrument" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Verify" role="Climatologist" description="Verify data" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:nesting id="CEPAlarms" role="CEP alarms" description="">
+      <dcr:event id="FlagSuspect" role="CEP Monitor" description="Flag suspect value" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="DetectMissing" role="CEP Monitor" description="Detect missing data" included="true" executed="false" pending="false" enabled="false" />
+    </dcr:nesting>
+    <dcr:relation id="C1a" type="response" sourceRef="FlagSuspect" targetRef="RegisterFault" time="PT4H" />
+    <dcr:relation id="C1b" type="response" sourceRef="DetectMissing" targetRef="RegisterFault" time="PT4H" />
+    <dcr:relation id="C2" type="response" sourceRef="RegisterFault" targetRef="CloseTicket" time="P2D" />
+    <dcr:relation id="C3" type="condition" sourceRef="OutOfService" targetRef="Repair" />
+    <dcr:relation id="C4" type="exclude" sourceRef="CloseTicket" targetRef="Repair" />
+    <dcr:relation id="C5" type="exclude" sourceRef="CloseTicket" targetRef="Verify" />
+    <dcr:relation id="C6" type="exclude" sourceRef="CloseTicket" targetRef="OutOfService" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="C1a_di" boardElement="C1a">
+        <dcrDi:waypoint x="200" y="175" />
+        <dcrDi:waypoint x="300" y="175" />
+        <dcrDi:waypoint x="300" y="230" />
+        <dcrDi:waypoint x="360" y="230" />
+      </dcrDi:relation>
+      <dcrDi:relation id="C1b_di" boardElement="C1b">
+        <dcrDi:waypoint x="200" y="365" />
+        <dcrDi:waypoint x="300" y="365" />
+        <dcrDi:waypoint x="300" y="300" />
+        <dcrDi:waypoint x="360" y="300" />
+      </dcrDi:relation>
+      <dcrDi:relation id="C2_di" boardElement="C2">
+        <dcrDi:waypoint x="490" y="265" />
+        <dcrDi:waypoint x="700" y="265" />
+      </dcrDi:relation>
+      <dcrDi:relation id="C3_di" boardElement="C3">
+        <dcrDi:waypoint x="490" y="635" />
+        <dcrDi:waypoint x="700" y="635" />
+      </dcrDi:relation>
+      <dcrDi:relation id="C4_di" boardElement="C4">
+        <dcrDi:waypoint x="765" y="340" />
+        <dcrDi:waypoint x="765" y="560" />
+      </dcrDi:relation>
+      <dcrDi:relation id="C5_di" boardElement="C5">
+        <dcrDi:waypoint x="830" y="265" />
+        <dcrDi:waypoint x="1085" y="265" />
+        <dcrDi:waypoint x="1085" y="560" />
+      </dcrDi:relation>
+      <dcrDi:relation id="C6_di" boardElement="C6">
+        <dcrDi:waypoint x="720" y="340" />
+        <dcrDi:waypoint x="720" y="460" />
+        <dcrDi:waypoint x="425" y="460" />
+        <dcrDi:waypoint x="425" y="560" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="FlagSuspect_di" boardElement="FlagSuspect">
+        <dc:Bounds x="70" y="100" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="DetectMissing_di" boardElement="DetectMissing">
+        <dc:Bounds x="70" y="290" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="RegisterFault_di" boardElement="RegisterFault">
+        <dc:Bounds x="360" y="190" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="CloseTicket_di" boardElement="CloseTicket">
+        <dc:Bounds x="700" y="190" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="OutOfService_di" boardElement="OutOfService">
+        <dc:Bounds x="360" y="560" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Repair_di" boardElement="Repair">
+        <dc:Bounds x="700" y="560" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Verify_di" boardElement="Verify">
+        <dc:Bounds x="1020" y="560" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="CEPAlarms_di" boardElement="CEPAlarms">
+        <dc:Bounds x="40" y="60" width="190" height="410" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>
