@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="DMI process models generator" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_Sources" name="Forecasting / Monitoring" />
+    <bpmn:participant id="Pool_API" name="DMI - Open data API" processRef="Process_Pool_API" />
+    <bpmn:participant id="Pool_Users" name="API users (citizens, companies, researchers)" />
+    <bpmn:messageFlow id="Message_8" name="New data" sourceRef="Pool_Sources" targetRef="StartData" />
+    <bpmn:messageFlow id="Message_9" name="Request" sourceRef="Pool_Users" targetRef="StartReq" />
+    <bpmn:messageFlow id="Message_10" name="" sourceRef="Reject" targetRef="Pool_Users" />
+    <bpmn:messageFlow id="Message_11" name="Data" sourceRef="EndReq" targetRef="Pool_Users" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Pool_API" name="DMI - Open data API" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Pool_API">
+      <bpmn:lane id="Lane_Pub" name="Publishing data">
+        <bpmn:flowNodeRef>StartData</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Store</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Delete</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndData</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Req" name="Handling requests">
+        <bpmn:flowNodeRef>StartReq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Return</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndReq</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartData" name="New data received">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Def_StartData" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Store" name="Store data in the API">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Delete" name="Delete data older than 24-48 h">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndData" name="Data available">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="StartReq" name="Request received">
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Def_StartReq" />
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="GW" name="Within fair-use limit?">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Reject" name="Reject request (HTTP 429)">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:messageEventDefinition id="Def_Reject" />
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Return" name="Look up requested data">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndReq" name="Data sent">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:messageEventDefinition id="Def_EndReq" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" name="" sourceRef="StartData" targetRef="Store" />
+    <bpmn:sequenceFlow id="Flow_2" name="" sourceRef="Store" targetRef="Delete" />
+    <bpmn:sequenceFlow id="Flow_3" name="" sourceRef="Delete" targetRef="EndData" />
+    <bpmn:sequenceFlow id="Flow_4" name="" sourceRef="StartReq" targetRef="GW" />
+    <bpmn:sequenceFlow id="Flow_5" name="yes" sourceRef="GW" targetRef="Return" />
+    <bpmn:sequenceFlow id="Flow_6" name="no" sourceRef="GW" targetRef="Reject" />
+    <bpmn:sequenceFlow id="Flow_7" name="" sourceRef="Return" targetRef="EndReq" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_Sources_di" bpmnElement="Pool_Sources" isHorizontal="true" isExpanded="false"><dc:Bounds x="100" y="0" width="500" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_API_di" bpmnElement="Pool_API" isHorizontal="true" isExpanded="true"><dc:Bounds x="100" y="100" width="860" height="340" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Pub_di" bpmnElement="Lane_Pub" isHorizontal="true"><dc:Bounds x="130" y="100" width="830" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Req_di" bpmnElement="Lane_Req" isHorizontal="true"><dc:Bounds x="130" y="240" width="830" height="200" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Users_di" bpmnElement="Pool_Users" isHorizontal="true" isExpanded="false"><dc:Bounds x="100" y="480" width="860" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartData_di" bpmnElement="StartData"><dc:Bounds x="242" y="152" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="205" y="194" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Store_di" bpmnElement="Store"><dc:Bounds x="360" y="130" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Delete_di" bpmnElement="Delete"><dc:Bounds x="520" y="130" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndData_di" bpmnElement="EndData"><dc:Bounds x="722" y="152" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="685" y="194" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartReq_di" bpmnElement="StartReq"><dc:Bounds x="242" y="292" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="205" y="334" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_di" bpmnElement="GW" isMarkerVisible="true"><dc:Bounds x="395" y="285" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="365" y="239" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject_di" bpmnElement="Reject"><dc:Bounds x="402" y="382" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="444" y="380" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Return_di" bpmnElement="Return"><dc:Bounds x="520" y="270" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndReq_di" bpmnElement="EndReq"><dc:Bounds x="722" y="292" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="685" y="334" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="278" y="170" /><di:waypoint x="360" y="170" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="480" y="170" /><di:waypoint x="520" y="170" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="640" y="170" /><di:waypoint x="722" y="170" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="278" y="310" /><di:waypoint x="395" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="445" y="310" /><di:waypoint x="520" y="310" /><bpmndi:BPMNLabel><dc:Bounds x="451" y="288" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="420" y="335" /><di:waypoint x="420" y="382" /><bpmndi:BPMNLabel><dc:Bounds x="426" y="313" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="640" y="310" /><di:waypoint x="722" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Message_8_di" bpmnElement="Message_8"><di:waypoint x="260" y="60" /><di:waypoint x="260" y="152" /><bpmndi:BPMNLabel><dc:Bounds x="266" y="96" width="130" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Message_9_di" bpmnElement="Message_9"><di:waypoint x="260" y="480" /><di:waypoint x="260" y="328" /><bpmndi:BPMNLabel><dc:Bounds x="266" y="394" width="130" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Message_10_di" bpmnElement="Message_10"><di:waypoint x="420" y="418" /><di:waypoint x="420" y="480" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Message_11_di" bpmnElement="Message_11"><di:waypoint x="740" y="328" /><di:waypoint x="740" y="480" /><bpmndi:BPMNLabel><dc:Bounds x="746" y="394" width="130" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

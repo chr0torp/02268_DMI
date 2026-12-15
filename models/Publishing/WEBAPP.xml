@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="Event_0q95paw" role="System" description="Receive new forecast" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_09p37v9" role="System" description="Update forecasts on&#10;web/app" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_1x7c9zz" role="Meteorologist" description="Write text forecast" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_0wrfe8c" role="Meteorologist" description="Publish warning" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_0q1hlxu" role="Meteorologist" description="End warning" included="false" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_0bylrig" role="Disaster management" description="Receive warning" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:relation id="Relation_1muuo71" type="condition" sourceRef="Event_0q95paw" targetRef="Event_1x7c9zz" />
+    <dcr:relation id="Relation_1n9lndb" type="response" sourceRef="Event_1x7c9zz" targetRef="Event_09p37v9" />
+    <dcr:relation id="Relation_1a2jsf8" type="condition" sourceRef="Event_0bylrig" targetRef="Event_0wrfe8c" />
+    <dcr:relation id="Relation_1s7zwlf" type="include" sourceRef="Event_0wrfe8c" targetRef="Event_0q1hlxu" />
+    <dcr:relation id="Relation_1p44biw" type="response" sourceRef="Event_0wrfe8c" targetRef="Event_0q1hlxu" />
+    <dcr:relation id="Relation_0no510p" type="exclude" sourceRef="Event_0q1hlxu" targetRef="Event_0q1hlxu" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="Relation_1muuo71_di" boardElement="Relation_1muuo71">
+        <dcrDi:waypoint x="425" y="340" />
+        <dcrDi:waypoint x="425" y="475" />
+        <dcrDi:waypoint x="630" y="475" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_1n9lndb_di" boardElement="Relation_1n9lndb">
+        <dcrDi:waypoint x="695" y="400" />
+        <dcrDi:waypoint x="695" y="340" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_1a2jsf8_di" boardElement="Relation_1a2jsf8">
+        <dcrDi:waypoint x="400" y="665" />
+        <dcrDi:waypoint x="510" y="665" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_1s7zwlf_di" boardElement="Relation_1s7zwlf">
+        <dcrDi:waypoint x="640" y="665" />
+        <dcrDi:waypoint x="770" y="665" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_1p44biw_di" boardElement="Relation_1p44biw">
+        <dcrDi:waypoint x="640" y="690" />
+        <dcrDi:waypoint x="770" y="690" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_0no510p_di" boardElement="Relation_0no510p">
+        <dcrDi:waypoint x="900" y="650" />
+        <dcrDi:waypoint x="930" y="650" />
+        <dcrDi:waypoint x="930" y="730" />
+        <dcrDi:waypoint x="900" y="730" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="Event_0q95paw_di" boardElement="Event_0q95paw">
+        <dc:Bounds x="360" y="190" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_09p37v9_di" boardElement="Event_09p37v9">
+        <dc:Bounds x="630" y="190" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_1x7c9zz_di" boardElement="Event_1x7c9zz">
+        <dc:Bounds x="630" y="400" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0bylrig_di" boardElement="Event_0bylrig">
+        <dc:Bounds x="270" y="590" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0wrfe8c_di" boardElement="Event_0wrfe8c">
+        <dc:Bounds x="510" y="590" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0q1hlxu_di" boardElement="Event_0q1hlxu">
+        <dc:Bounds x="770" y="590" width="130" height="150" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>

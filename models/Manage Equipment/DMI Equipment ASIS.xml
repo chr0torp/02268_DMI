@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="RegisterFault" role="IT Support" description="Register fault ticket" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Diagnose" role="IT Support" description="Diagnose remotely" included="false" executed="false" pending="false" enabled="false">
+      <dcr:eventData name="remoteFix" type="Bool" default="false" />
+    </dcr:event>
+    <dcr:event id="Dispatch" role="Field Technician" description="Dispatch technician" included="false" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Verify" role="Climatologist" description="Verify data after fix" included="false" executed="false" pending="false" enabled="false" />
+    <dcr:event id="CloseTicket" role="IT Support" description="Close fault ticket" included="false" executed="false" pending="false" enabled="false" />
+    <dcr:event id="OutOfService" role="IT Support" description="Take station out of service" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="NotifyFc" role="IT Support" description="Notify duty forecaster" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Decommission" role="Obs. Manager" description="Decommission station" included="false" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Metadata" role="Field Technician" description="Update station metadata" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Reactivate" role="IT Support" description="Reactivate station" included="false" executed="false" pending="false" enabled="false" />
+    <dcr:event id="ServiceVisit" role="Field Technician" description="Perform scheduled service visit" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Calibrate" role="Field Technician" description="Calibrate instrument" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Clean" role="Station Owner" description="Clean instrument (e.g. rain gauge funnel)" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:nesting id="CEPAlarms" role="CEP alarms" description="">
+      <dcr:event id="FlagSuspect" role="CEP Monitor" description="Flag suspect value" included="true" executed="false" pending="false" enabled="false" />
+      <dcr:event id="DetectMissing" role="CEP Monitor" description="Detect missing data (cut-off passed)" included="true" executed="false" pending="false" enabled="false" />
+    </dcr:nesting>
+    <dcr:nesting id="FixInstrument" role="Fix instrument" description="">
+      <dcr:event id="ResolveRemote" role="IT Support" description="Resolve remotely (restart/reset)" included="false" executed="false" pending="false" enabled="false" />
+      <dcr:event id="RepairSite" role="Field Technician" description="Repair on site" included="false" executed="false" pending="false" enabled="false" />
+      <dcr:event id="Replace" role="Field Technician" description="Replace instrument" included="false" executed="false" pending="false" enabled="false" />
+    </dcr:nesting>
+    <dcr:relation id="Rel_9" type="include" sourceRef="RegisterFault" targetRef="Diagnose" />
+    <dcr:relation id="Rel_10" type="response" sourceRef="RegisterFault" targetRef="Diagnose" time="PT4H" />
+    <dcr:relation id="Rel_11" type="include" sourceRef="RegisterFault" targetRef="CloseTicket" />
+    <dcr:relation id="Rel_12" type="response" sourceRef="RegisterFault" targetRef="CloseTicket" />
+    <dcr:relation id="Rel_13" type="include" sourceRef="Diagnose" targetRef="ResolveRemote" guard="remoteFix = true" />
+    <dcr:relation id="Rel_14" type="include" sourceRef="Diagnose" targetRef="Dispatch" guard="remoteFix = false" />
+    <dcr:relation id="Rel_15" type="include" sourceRef="Diagnose" targetRef="Decommission" />
+    <dcr:relation id="Rel_16" type="exclude" sourceRef="ResolveRemote" targetRef="Dispatch" />
+    <dcr:relation id="Rel_17" type="include" sourceRef="Dispatch" targetRef="RepairSite" />
+    <dcr:relation id="Rel_18" type="include" sourceRef="Dispatch" targetRef="Replace" />
+    <dcr:relation id="Rel_19" type="response" sourceRef="Dispatch" targetRef="RepairSite" time="P2D" />
+    <dcr:relation id="Rel_20" type="exclude" sourceRef="RepairSite" targetRef="Replace" />
+    <dcr:relation id="Rel_21" type="exclude" sourceRef="Replace" targetRef="RepairSite" />
+    <dcr:relation id="Rel_22" type="include" sourceRef="FixInstrument" targetRef="Verify" />
+    <dcr:relation id="Rel_23" type="response" sourceRef="FixInstrument" targetRef="Verify" />
+    <dcr:relation id="Rel_24" type="response" sourceRef="Replace" targetRef="Metadata" />
+    <dcr:relation id="Rel_25" type="milestone" sourceRef="Verify" targetRef="CloseTicket" />
+    <dcr:relation id="Rel_26" type="milestone" sourceRef="RepairSite" targetRef="CloseTicket" />
+    <dcr:relation id="Rel_27" type="exclude" sourceRef="CloseTicket" targetRef="Diagnose" />
+    <dcr:relation id="Rel_28" type="exclude" sourceRef="CloseTicket" targetRef="CloseTicket" />
+    <dcr:relation id="Rel_29" type="exclude" sourceRef="CloseTicket" targetRef="Dispatch" />
+    <dcr:relation id="Rel_30" type="exclude" sourceRef="CloseTicket" targetRef="FixInstrument" />
+    <dcr:relation id="Rel_31" type="response" sourceRef="OutOfService" targetRef="NotifyFc" />
+    <dcr:relation id="Rel_32" type="exclude" sourceRef="OutOfService" targetRef="CEPAlarms" />
+    <dcr:relation id="Rel_33" type="include" sourceRef="OutOfService" targetRef="Reactivate" />
+    <dcr:relation id="Rel_34" type="response" sourceRef="OutOfService" targetRef="Reactivate" />
+    <dcr:relation id="Rel_35" type="milestone" sourceRef="Verify" targetRef="Reactivate" />
+    <dcr:relation id="Rel_36" type="include" sourceRef="OutOfService" targetRef="Verify" />
+    <dcr:relation id="Rel_37" type="response" sourceRef="OutOfService" targetRef="Verify" />
+    <dcr:relation id="Rel_38" type="exclude" sourceRef="Decommission" targetRef="Verify" />
+    <dcr:relation id="Rel_39" type="include" sourceRef="Reactivate" targetRef="CEPAlarms" />
+    <dcr:relation id="Rel_40" type="exclude" sourceRef="Reactivate" targetRef="Reactivate" />
+    <dcr:relation id="Rel_41" type="exclude" sourceRef="Decommission" targetRef="Reactivate" />
+    <dcr:relation id="Rel_42" type="exclude" sourceRef="Decommission" targetRef="CEPAlarms" />
+    <dcr:relation id="Rel_43" type="response" sourceRef="Decommission" targetRef="Metadata" />
+    <dcr:relation id="Rel_44" type="condition" sourceRef="ServiceVisit" targetRef="Calibrate" />
+    <dcr:relation id="Rel_45" type="response" sourceRef="ServiceVisit" targetRef="Metadata" />
+    <dcr:relation id="Rel_46" type="response" sourceRef="CEPAlarms" targetRef="RegisterFault" />
+    <dcr:relation id="Relation_0eqkzgp" type="exclude" sourceRef="Decommission" targetRef="OutOfService" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="Rel_46_di" boardElement="Rel_46">
+        <dcrDi:waypoint x="280" y="545" />
+        <dcrDi:waypoint x="380" y="545" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_45_di" boardElement="Rel_45">
+        <dcrDi:waypoint x="705" y="1150" />
+        <dcrDi:waypoint x="705" y="1086" />
+        <dcrDi:waypoint x="1325" y="1086" />
+        <dcrDi:waypoint x="1325" y="970" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_44_di" boardElement="Rel_44">
+        <dcrDi:waypoint x="770" y="1240" />
+        <dcrDi:waypoint x="900" y="1240" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_43_di" boardElement="Rel_43">
+        <dcrDi:waypoint x="920" y="910" />
+        <dcrDi:waypoint x="1260" y="910" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_42_di" boardElement="Rel_42">
+        <dcrDi:waypoint x="822" y="820" />
+        <dcrDi:waypoint x="822" y="682" />
+        <dcrDi:waypoint x="240" y="682" />
+        <dcrDi:waypoint x="240" y="650" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_41_di" boardElement="Rel_41">
+        <dcrDi:waypoint x="880" y="970" />
+        <dcrDi:waypoint x="880" y="1098" />
+        <dcrDi:waypoint x="1918" y="1098" />
+        <dcrDi:waypoint x="1918" y="970" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_40_di" boardElement="Rel_40">
+        <dcrDi:waypoint x="1950" y="910" />
+        <dcrDi:waypoint x="1985" y="910" />
+        <dcrDi:waypoint x="1985" y="800" />
+        <dcrDi:waypoint x="1910" y="800" />
+        <dcrDi:waypoint x="1910" y="820" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_39_di" boardElement="Rel_39">
+        <dcrDi:waypoint x="1863" y="820" />
+        <dcrDi:waypoint x="1863" y="692" />
+        <dcrDi:waypoint x="210" y="692" />
+        <dcrDi:waypoint x="210" y="650" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_38_di" boardElement="Rel_38">
+        <dcrDi:waypoint x="888" y="820" />
+        <dcrDi:waypoint x="888" y="702" />
+        <dcrDi:waypoint x="1898" y="702" />
+        <dcrDi:waypoint x="1898" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_37_di" boardElement="Rel_37">
+        <dcrDi:waypoint x="218" y="820" />
+        <dcrDi:waypoint x="218" y="712" />
+        <dcrDi:waypoint x="1872" y="712" />
+        <dcrDi:waypoint x="1872" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_36_di" boardElement="Rel_36">
+        <dcrDi:waypoint x="185" y="820" />
+        <dcrDi:waypoint x="185" y="722" />
+        <dcrDi:waypoint x="1846" y="722" />
+        <dcrDi:waypoint x="1846" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_35_di" boardElement="Rel_35">
+        <dcrDi:waypoint x="1924" y="620" />
+        <dcrDi:waypoint x="1924" y="742" />
+        <dcrDi:waypoint x="1885" y="742" />
+        <dcrDi:waypoint x="1885" y="820" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_34_di" boardElement="Rel_34">
+        <dcrDi:waypoint x="207" y="970" />
+        <dcrDi:waypoint x="207" y="1110" />
+        <dcrDi:waypoint x="1885" y="1110" />
+        <dcrDi:waypoint x="1885" y="970" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_33_di" boardElement="Rel_33">
+        <dcrDi:waypoint x="163" y="970" />
+        <dcrDi:waypoint x="163" y="1122" />
+        <dcrDi:waypoint x="1852" y="1122" />
+        <dcrDi:waypoint x="1852" y="970" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_32_di" boardElement="Rel_32">
+        <dcrDi:waypoint x="152" y="820" />
+        <dcrDi:waypoint x="152" y="650" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_31_di" boardElement="Rel_31">
+        <dcrDi:waypoint x="250" y="910" />
+        <dcrDi:waypoint x="380" y="910" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_30_di" boardElement="Rel_30">
+        <dcrDi:waypoint x="2120" y="470" />
+        <dcrDi:waypoint x="2120" y="390" />
+        <dcrDi:waypoint x="1572" y="390" />
+        <dcrDi:waypoint x="1572" y="420" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_29_di" boardElement="Rel_29">
+        <dcrDi:waypoint x="2167" y="620" />
+        <dcrDi:waypoint x="2167" y="752" />
+        <dcrDi:waypoint x="965" y="752" />
+        <dcrDi:waypoint x="965" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_28_di" boardElement="Rel_28">
+        <dcrDi:waypoint x="2210" y="560" />
+        <dcrDi:waypoint x="2245" y="560" />
+        <dcrDi:waypoint x="2245" y="440" />
+        <dcrDi:waypoint x="2170" y="440" />
+        <dcrDi:waypoint x="2170" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_27_di" boardElement="Rel_27">
+        <dcrDi:waypoint x="2145" y="620" />
+        <dcrDi:waypoint x="2145" y="762" />
+        <dcrDi:waypoint x="705" y="762" />
+        <dcrDi:waypoint x="705" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_26_di" boardElement="Rel_26">
+        <dcrDi:waypoint x="1435" y="620" />
+        <dcrDi:waypoint x="1435" y="772" />
+        <dcrDi:waypoint x="2188" y="772" />
+        <dcrDi:waypoint x="2188" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_25_di" boardElement="Rel_25">
+        <dcrDi:waypoint x="1950" y="560" />
+        <dcrDi:waypoint x="2080" y="560" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_24_di" boardElement="Rel_24">
+        <dcrDi:waypoint x="1615" y="620" />
+        <dcrDi:waypoint x="1615" y="680" />
+        <dcrDi:waypoint x="1325" y="680" />
+        <dcrDi:waypoint x="1325" y="820" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_23_di" boardElement="Rel_23">
+        <dcrDi:waypoint x="1435" y="420" />
+        <dcrDi:waypoint x="1435" y="350" />
+        <dcrDi:waypoint x="1907" y="350" />
+        <dcrDi:waypoint x="1907" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_22_di" boardElement="Rel_22">
+        <dcrDi:waypoint x="1298" y="420" />
+        <dcrDi:waypoint x="1298" y="380" />
+        <dcrDi:waypoint x="1863" y="380" />
+        <dcrDi:waypoint x="1863" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_21_di" boardElement="Rel_21">
+        <dcrDi:waypoint x="1550" y="577" />
+        <dcrDi:waypoint x="1500" y="577" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_20_di" boardElement="Rel_20">
+        <dcrDi:waypoint x="1500" y="543" />
+        <dcrDi:waypoint x="1550" y="543" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_19_di" boardElement="Rel_19">
+        <dcrDi:waypoint x="965" y="470" />
+        <dcrDi:waypoint x="965" y="390" />
+        <dcrDi:waypoint x="1457" y="390" />
+        <dcrDi:waypoint x="1457" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_18_di" boardElement="Rel_18">
+        <dcrDi:waypoint x="998" y="470" />
+        <dcrDi:waypoint x="998" y="360" />
+        <dcrDi:waypoint x="1615" y="360" />
+        <dcrDi:waypoint x="1615" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_17_di" boardElement="Rel_17">
+        <dcrDi:waypoint x="932" y="470" />
+        <dcrDi:waypoint x="932" y="350" />
+        <dcrDi:waypoint x="1413" y="350" />
+        <dcrDi:waypoint x="1413" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_16_di" boardElement="Rel_16">
+        <dcrDi:waypoint x="1190" y="560" />
+        <dcrDi:waypoint x="1030" y="560" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_15_di" boardElement="Rel_15">
+        <dcrDi:waypoint x="661" y="620" />
+        <dcrDi:waypoint x="661" y="670" />
+        <dcrDi:waypoint x="855" y="670" />
+        <dcrDi:waypoint x="855" y="820" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_14_di" boardElement="Rel_14">
+        <dcrDi:waypoint x="748" y="560" />
+        <dcrDi:waypoint x="900" y="560" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_13_di" boardElement="Rel_13">
+        <dcrDi:waypoint x="683" y="470" />
+        <dcrDi:waypoint x="683" y="310" />
+        <dcrDi:waypoint x="1255" y="310" />
+        <dcrDi:waypoint x="1255" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_12_di" boardElement="Rel_12">
+        <dcrDi:waypoint x="467" y="620" />
+        <dcrDi:waypoint x="467" y="780" />
+        <dcrDi:waypoint x="2123" y="780" />
+        <dcrDi:waypoint x="2123" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_11_di" boardElement="Rel_11">
+        <dcrDi:waypoint x="423" y="620" />
+        <dcrDi:waypoint x="423" y="790" />
+        <dcrDi:waypoint x="2102" y="790" />
+        <dcrDi:waypoint x="2102" y="620" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_10_di" boardElement="Rel_10">
+        <dcrDi:waypoint x="510" y="577" />
+        <dcrDi:waypoint x="618" y="577" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Rel_9_di" boardElement="Rel_9">
+        <dcrDi:waypoint x="510" y="543" />
+        <dcrDi:waypoint x="618" y="543" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_0eqkzgp_di" boardElement="Relation_0eqkzgp">
+        <dcrDi:waypoint x="830" y="970" />
+        <dcrDi:waypoint x="830" y="1040" />
+        <dcrDi:waypoint x="185" y="1040" />
+        <dcrDi:waypoint x="185" y="970" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="RegisterFault_di" boardElement="RegisterFault">
+        <dc:Bounds x="380" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Diagnose_di" boardElement="Diagnose">
+        <dc:Bounds x="618" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Dispatch_di" boardElement="Dispatch">
+        <dc:Bounds x="900" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Verify_di" boardElement="Verify">
+        <dc:Bounds x="1820" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="CloseTicket_di" boardElement="CloseTicket">
+        <dc:Bounds x="2080" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="OutOfService_di" boardElement="OutOfService">
+        <dc:Bounds x="120" y="820" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="NotifyFc_di" boardElement="NotifyFc">
+        <dc:Bounds x="380" y="820" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Decommission_di" boardElement="Decommission">
+        <dc:Bounds x="790" y="820" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Metadata_di" boardElement="Metadata">
+        <dc:Bounds x="1260" y="820" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Reactivate_di" boardElement="Reactivate">
+        <dc:Bounds x="1820" y="820" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="ServiceVisit_di" boardElement="ServiceVisit">
+        <dc:Bounds x="640" y="1150" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Calibrate_di" boardElement="Calibrate">
+        <dc:Bounds x="900" y="1150" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Clean_di" boardElement="Clean">
+        <dc:Bounds x="1160" y="1150" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="CEPAlarms_di" boardElement="CEPAlarms">
+        <dc:Bounds x="90" y="260" width="190" height="390" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="DetectMissing_di" boardElement="DetectMissing">
+        <dc:Bounds x="120" y="480" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="FlagSuspect_di" boardElement="FlagSuspect">
+        <dc:Bounds x="120" y="310" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="FixInstrument_di" boardElement="FixInstrument">
+        <dc:Bounds x="1160" y="420" width="550" height="230" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="ResolveRemote_di" boardElement="ResolveRemote">
+        <dc:Bounds x="1190" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="RepairSite_di" boardElement="RepairSite">
+        <dc:Bounds x="1370" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Replace_di" boardElement="Replace">
+        <dc:Bounds x="1550" y="470" width="130" height="150" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>
