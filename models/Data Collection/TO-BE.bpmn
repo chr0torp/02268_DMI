@@ -1,5 +1,5 @@
-<?xml version='1.0' encoding='utf-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="5c6bc82" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_0zxwqfd">
     <bpmn:participant id="Participant_0bjbbpe" name="DMI" processRef="Process_0sy8kw0" />
   </bpmn:collaboration>
@@ -44,7 +44,11 @@
         <bpmn:flowNodeRef>Event_1j9oxks</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0ys5m4m</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0ocpw2f</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_type</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_type_merge</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_spatial_applicable</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_spatial_merge</bpmn:flowNodeRef><bpmn:childLaneSet id="LaneSet_0sny0pt" />
+        <bpmn:flowNodeRef>Gateway_type</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_type_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_spatial_applicable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_spatial_merge</bpmn:flowNodeRef>
+        <bpmn:childLaneSet id="LaneSet_0sny0pt" />
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_1" name="SYNOP Station Event (10 minutes)">
@@ -242,7 +246,33 @@
     <bpmn:sequenceFlow id="Flow_0nw99uk" name="No" sourceRef="Gateway_1s49ltg" targetRef="Gateway_0p7sq3a" />
     <bpmn:sequenceFlow id="Flow_1wb9v3x" sourceRef="Gateway_0p7sq3a" targetRef="Event_0ys5m4m" />
     <bpmn:sequenceFlow id="Flow_12k3ep3" sourceRef="Activity_1utx9jp" targetRef="Event_1j9oxks" />
-  <bpmn:exclusiveGateway id="Gateway_type" name="Radar data?"><bpmn:incoming>Flow_0o26kyi</bpmn:incoming><bpmn:outgoing>Flow_radar_yes</bpmn:outgoing><bpmn:outgoing>Flow_radar_no</bpmn:outgoing></bpmn:exclusiveGateway><bpmn:exclusiveGateway id="Gateway_type_merge" name=""><bpmn:incoming>Flow_radar_done</bpmn:incoming><bpmn:incoming>Flow_radar_no</bpmn:incoming><bpmn:outgoing>Flow_18rr9gb</bpmn:outgoing></bpmn:exclusiveGateway><bpmn:sequenceFlow id="Flow_radar_yes" sourceRef="Gateway_type" targetRef="Activity_14p6vve" name="Yes" /><bpmn:sequenceFlow id="Flow_radar_done" sourceRef="Activity_14p6vve" targetRef="Gateway_type_merge" /><bpmn:sequenceFlow id="Flow_radar_no" sourceRef="Gateway_type" targetRef="Gateway_type_merge" name="No" /><bpmn:exclusiveGateway id="Gateway_spatial_applicable" name="Spatial check applicable?"><bpmn:incoming>Flow_1cam9kh</bpmn:incoming><bpmn:outgoing>Flow_spatial_yes</bpmn:outgoing><bpmn:outgoing>Flow_spatial_no</bpmn:outgoing></bpmn:exclusiveGateway><bpmn:exclusiveGateway id="Gateway_spatial_merge" name=""><bpmn:incoming>Flow_spatial_done</bpmn:incoming><bpmn:incoming>Flow_spatial_no</bpmn:incoming><bpmn:outgoing>Flow_0ie3b8o</bpmn:outgoing></bpmn:exclusiveGateway><bpmn:sequenceFlow id="Flow_spatial_yes" sourceRef="Gateway_spatial_applicable" targetRef="Activity_1wleigl" name="Yes" /><bpmn:sequenceFlow id="Flow_spatial_done" sourceRef="Activity_1wleigl" targetRef="Gateway_spatial_merge" /><bpmn:sequenceFlow id="Flow_spatial_no" sourceRef="Gateway_spatial_applicable" targetRef="Gateway_spatial_merge" name="No" /></bpmn:process>
+    <bpmn:exclusiveGateway id="Gateway_type" name="Radar data?">
+      <bpmn:incoming>Flow_0o26kyi</bpmn:incoming>
+      <bpmn:outgoing>Flow_radar_yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_radar_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_type_merge" name="">
+      <bpmn:incoming>Flow_radar_done</bpmn:incoming>
+      <bpmn:incoming>Flow_radar_no</bpmn:incoming>
+      <bpmn:outgoing>Flow_18rr9gb</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_radar_yes" name="Yes" sourceRef="Gateway_type" targetRef="Activity_14p6vve" />
+    <bpmn:sequenceFlow id="Flow_radar_done" sourceRef="Activity_14p6vve" targetRef="Gateway_type_merge" />
+    <bpmn:sequenceFlow id="Flow_radar_no" name="No" sourceRef="Gateway_type" targetRef="Gateway_type_merge" />
+    <bpmn:exclusiveGateway id="Gateway_spatial_applicable" name="Spatial check applicable?">
+      <bpmn:incoming>Flow_1cam9kh</bpmn:incoming>
+      <bpmn:outgoing>Flow_spatial_yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_spatial_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_spatial_merge" name="">
+      <bpmn:incoming>Flow_spatial_done</bpmn:incoming>
+      <bpmn:incoming>Flow_spatial_no</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ie3b8o</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_spatial_yes" name="Yes" sourceRef="Gateway_spatial_applicable" targetRef="Activity_1wleigl" />
+    <bpmn:sequenceFlow id="Flow_spatial_done" sourceRef="Activity_1wleigl" targetRef="Gateway_spatial_merge" />
+    <bpmn:sequenceFlow id="Flow_spatial_no" name="No" sourceRef="Gateway_spatial_applicable" targetRef="Gateway_spatial_merge" />
+  </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0zxwqfd">
       <bpmndi:BPMNShape id="Participant_0bjbbpe_di" bpmnElement="Participant_0bjbbpe" isHorizontal="true">
@@ -420,6 +450,18 @@
           <dc:Bounds x="1181" y="1675" width="84" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_type_di" bpmnElement="Gateway_type" isMarkerVisible="true">
+        <dc:Bounds x="1873" y="1575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_type_merge_di" bpmnElement="Gateway_type_merge" isMarkerVisible="true">
+        <dc:Bounds x="2068" y="1575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_spatial_applicable_di" bpmnElement="Gateway_spatial_applicable" isMarkerVisible="true">
+        <dc:Bounds x="1490" y="1485" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_spatial_merge_di" bpmnElement="Gateway_spatial_merge" isMarkerVisible="true">
+        <dc:Bounds x="1720" y="1485" width="50" height="50" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0h6pp14_di" bpmnElement="Flow_0h6pp14">
         <di:waypoint x="266" y="247" />
         <di:waypoint x="318" y="247" />
@@ -529,27 +571,37 @@
         <di:waypoint x="1363" y="1510" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1cam9kh_di" bpmnElement="Flow_1cam9kh">
-        <di:waypoint x="1463" y="1510" /><di:waypoint x="1490" y="1510" /></bpmndi:BPMNEdge>
+        <di:waypoint x="1463" y="1510" />
+        <di:waypoint x="1490" y="1510" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0stx0wm_di" bpmnElement="Flow_0stx0wm">
         <di:waypoint x="1223" y="1535" />
         <di:waypoint x="1223" y="1632" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0ie3b8o_di" bpmnElement="Flow_0ie3b8o">
-        <di:waypoint x="1770" y="1510" /><di:waypoint x="1808" y="1510" /></bpmndi:BPMNEdge>
+        <di:waypoint x="1770" y="1510" />
+        <di:waypoint x="1808" y="1510" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_05gkon9_di" bpmnElement="Flow_05gkon9">
         <di:waypoint x="1833" y="1485" />
         <di:waypoint x="1833" y="1430" />
         <di:waypoint x="1943" y="1430" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0o26kyi_di" bpmnElement="Flow_0o26kyi">
-        <di:waypoint x="1833" y="1535" /><di:waypoint x="1833" y="1600" /><di:waypoint x="1873" y="1600" /></bpmndi:BPMNEdge>
+        <di:waypoint x="1833" y="1535" />
+        <di:waypoint x="1833" y="1600" />
+        <di:waypoint x="1873" y="1600" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0ywrwz7_di" bpmnElement="Flow_0ywrwz7">
         <di:waypoint x="2043" y="1430" />
         <di:waypoint x="2153" y="1430" />
         <di:waypoint x="2153" y="1485" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_18rr9gb_di" bpmnElement="Flow_18rr9gb">
-        <di:waypoint x="2118" y="1600" /><di:waypoint x="2153" y="1600" /><di:waypoint x="2153" y="1535" /></bpmndi:BPMNEdge>
+        <di:waypoint x="2118" y="1600" />
+        <di:waypoint x="2153" y="1600" />
+        <di:waypoint x="2153" y="1535" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_132kfy4_di" bpmnElement="Flow_132kfy4">
         <di:waypoint x="2178" y="1510" />
         <di:waypoint x="2268" y="1510" />
@@ -591,11 +643,44 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1wb9v3x_di" bpmnElement="Flow_1wb9v3x">
-        <di:waypoint x="2998" y="1600" /><di:waypoint x="3172" y="1600" /></bpmndi:BPMNEdge>
+        <di:waypoint x="2998" y="1600" />
+        <di:waypoint x="3172" y="1600" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_12k3ep3_di" bpmnElement="Flow_12k3ep3">
         <di:waypoint x="2803" y="1510" />
         <di:waypoint x="2875" y="1510" />
       </bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="Gateway_type_di" bpmnElement="Gateway_type" isMarkerVisible="true"><dc:Bounds x="1873" y="1575" width="50" height="50" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Gateway_type_merge_di" bpmnElement="Gateway_type_merge" isMarkerVisible="true"><dc:Bounds x="2068" y="1575" width="50" height="50" /></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Flow_radar_yes_di" bpmnElement="Flow_radar_yes"><di:waypoint x="1923" y="1600" /><di:waypoint x="1943" y="1600" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Flow_radar_done_di" bpmnElement="Flow_radar_done"><di:waypoint x="2043" y="1600" /><di:waypoint x="2068" y="1600" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Flow_radar_no_di" bpmnElement="Flow_radar_no"><di:waypoint x="1898" y="1625" /><di:waypoint x="1898" y="1680" /><di:waypoint x="2093" y="1680" /><di:waypoint x="2093" y="1625" /></bpmndi:BPMNEdge><bpmndi:BPMNShape id="Gateway_spatial_applicable_di" bpmnElement="Gateway_spatial_applicable" isMarkerVisible="true"><dc:Bounds x="1490" y="1485" width="50" height="50" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Gateway_spatial_merge_di" bpmnElement="Gateway_spatial_merge" isMarkerVisible="true"><dc:Bounds x="1720" y="1485" width="50" height="50" /></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Flow_spatial_yes_di" bpmnElement="Flow_spatial_yes"><di:waypoint x="1540" y="1510" /><di:waypoint x="1583" y="1510" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Flow_spatial_done_di" bpmnElement="Flow_spatial_done"><di:waypoint x="1683" y="1510" /><di:waypoint x="1720" y="1510" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Flow_spatial_no_di" bpmnElement="Flow_spatial_no"><di:waypoint x="1515" y="1535" /><di:waypoint x="1515" y="1630" /><di:waypoint x="1745" y="1630" /><di:waypoint x="1745" y="1535" /><bpmndi:BPMNLabel><dc:Bounds x="1619" y="1609" width="22" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge></bpmndi:BPMNPlane>
+      <bpmndi:BPMNEdge id="Flow_radar_yes_di" bpmnElement="Flow_radar_yes">
+        <di:waypoint x="1923" y="1600" />
+        <di:waypoint x="1943" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_radar_done_di" bpmnElement="Flow_radar_done">
+        <di:waypoint x="2043" y="1600" />
+        <di:waypoint x="2068" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_radar_no_di" bpmnElement="Flow_radar_no">
+        <di:waypoint x="1898" y="1625" />
+        <di:waypoint x="1898" y="1680" />
+        <di:waypoint x="2093" y="1680" />
+        <di:waypoint x="2093" y="1625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_spatial_yes_di" bpmnElement="Flow_spatial_yes">
+        <di:waypoint x="1540" y="1510" />
+        <di:waypoint x="1583" y="1510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_spatial_done_di" bpmnElement="Flow_spatial_done">
+        <di:waypoint x="1683" y="1510" />
+        <di:waypoint x="1720" y="1510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_spatial_no_di" bpmnElement="Flow_spatial_no">
+        <di:waypoint x="1515" y="1535" />
+        <di:waypoint x="1515" y="1630" />
+        <di:waypoint x="1745" y="1630" />
+        <di:waypoint x="1745" y="1535" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1619" y="1609" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

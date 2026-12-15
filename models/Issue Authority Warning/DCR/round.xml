@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="Event_1oapu0c" role="DMI" description="Notify BRS" included="true" executed="false" pending="false" enabled="true" />
+    <dcr:event id="Event_0pkt8dq" role="DMI" description="Notify RPLT" included="true" executed="false" pending="false" enabled="true" />
+    <dcr:event id="Event_0j107vb" role="DMI" description="BRS ACK received" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_03u2cdx" role="DMI" description="RPLT ACK received" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:event id="Event_0poh41f" role="DMI" description="Round complete" included="true" executed="false" pending="true" enabled="false" />
+    <dcr:relation id="Relation_085gf4n" type="condition" sourceRef="Event_1oapu0c" targetRef="Event_0j107vb" />
+    <dcr:relation id="Relation_0q4v5e3" type="response" sourceRef="Event_1oapu0c" targetRef="Event_0j107vb" />
+    <dcr:relation id="Relation_1pvlqix" type="condition" sourceRef="Event_0j107vb" targetRef="Event_0poh41f" />
+    <dcr:relation id="Relation_0xkjtte" type="condition" sourceRef="Event_0pkt8dq" targetRef="Event_03u2cdx" />
+    <dcr:relation id="Relation_17qr87i" type="response" sourceRef="Event_0pkt8dq" targetRef="Event_03u2cdx" />
+    <dcr:relation id="Relation_1gd44aa" type="condition" sourceRef="Event_03u2cdx" targetRef="Event_0poh41f" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="Relation_1gd44aa_di" boardElement="Relation_1gd44aa">
+        <dcrDi:waypoint x="1320" y="560" />
+        <dcrDi:waypoint x="1645" y="560" />
+        <dcrDi:waypoint x="1645" y="470" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_17qr87i_di" boardElement="Relation_17qr87i">
+        <dcrDi:waypoint x="840" y="585" />
+        <dcrDi:waypoint x="1130" y="585" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_0xkjtte_di" boardElement="Relation_0xkjtte">
+        <dcrDi:waypoint x="840" y="540" />
+        <dcrDi:waypoint x="1130" y="540" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_1pvlqix_di" boardElement="Relation_1pvlqix">
+        <dcrDi:waypoint x="1320" y="260" />
+        <dcrDi:waypoint x="1645" y="260" />
+        <dcrDi:waypoint x="1645" y="350" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_0q4v5e3_di" boardElement="Relation_0q4v5e3">
+        <dcrDi:waypoint x="840" y="285" />
+        <dcrDi:waypoint x="1130" y="285" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_085gf4n_di" boardElement="Relation_085gf4n">
+        <dcrDi:waypoint x="840" y="240" />
+        <dcrDi:waypoint x="1130" y="240" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="Event_1oapu0c_di" boardElement="Event_1oapu0c">
+        <dc:Bounds x="650" y="200" width="190" height="120" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0pkt8dq_di" boardElement="Event_0pkt8dq">
+        <dc:Bounds x="650" y="500" width="190" height="120" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0j107vb_di" boardElement="Event_0j107vb">
+        <dc:Bounds x="1130" y="200" width="190" height="120" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_03u2cdx_di" boardElement="Event_03u2cdx">
+        <dc:Bounds x="1130" y="500" width="190" height="120" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0poh41f_di" boardElement="Event_0poh41f">
+        <dc:Bounds x="1550" y="350" width="190" height="120" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>

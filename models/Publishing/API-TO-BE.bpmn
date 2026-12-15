@@ -1,16 +1,23 @@
-<?xml version='1.0' encoding='utf-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_publishing" targetNamespace="https://example.org/dmi/publishing">
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_publishing" targetNamespace="https://example.org/dmi/publishing" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
   <bpmn:collaboration id="Collaboration_publishing">
     <bpmn:participant id="Participant_dmi" name="DMI - Open Data API" processRef="Process_publishing" />
     <bpmn:participant id="Participant_inputs" name="Forecasting / Monitoring" />
     <bpmn:participant id="Participant_users" name="API users (citizens, companies, researchers)" />
-    <bpmn:messageFlow id="Message_Participant_inputs" sourceRef="Participant_inputs" targetRef="Start_data" name="New data" />
-    <bpmn:messageFlow id="Message_Participant_users" sourceRef="Participant_users" targetRef="Start_request" name="Request" />
-    <bpmn:messageFlow id="Message_End_sent" sourceRef="End_sent" targetRef="Participant_users" name="Data" />
+    <bpmn:messageFlow id="Message_Participant_inputs" name="New data" sourceRef="Participant_inputs" targetRef="Start_data" />
+    <bpmn:messageFlow id="Message_Participant_users" name="Request" sourceRef="Participant_users" targetRef="Start_request" />
+    <bpmn:messageFlow id="Message_End_sent" name="Data" sourceRef="End_sent" targetRef="Participant_users" />
     <bpmn:messageFlow id="Message_End_reject" sourceRef="End_reject" targetRef="Participant_users" />
   </bpmn:collaboration>
   <bpmn:process id="Process_publishing" name="Publishing open data via API - proposed TO-BE" isExecutable="false">
     <bpmn:laneSet id="LaneSet_api">
+      <bpmn:lane id="Lane_request" name="Handling requests">
+        <bpmn:flowNodeRef>Start_request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_limit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_lookup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_sent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_reject</bpmn:flowNodeRef>
+      </bpmn:lane>
       <bpmn:lane id="Lane_publishing" name="Publishing data">
         <bpmn:flowNodeRef>Start_data</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_store</bpmn:flowNodeRef>
@@ -18,13 +25,6 @@
         <bpmn:flowNodeRef>End_available</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_delete</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_cleanup</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_request" name="Handling requests">
-        <bpmn:flowNodeRef>Start_request</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_limit</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_lookup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_sent</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_reject</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_data" name="New data received">
@@ -77,148 +77,148 @@
     <bpmn:sequenceFlow id="Flow_4" sourceRef="Gateway_parallel" targetRef="Task_delete" />
     <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_delete" targetRef="End_cleanup" />
     <bpmn:sequenceFlow id="Flow_6" sourceRef="Start_request" targetRef="Gateway_limit" />
-    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_limit" targetRef="Task_lookup" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_7" name="Yes" sourceRef="Gateway_limit" targetRef="Task_lookup" />
+    <bpmn:sequenceFlow id="Flow_9" name="No" sourceRef="Gateway_limit" targetRef="End_reject" />
     <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_lookup" targetRef="End_sent" />
-    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_limit" targetRef="End_reject" name="No" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_api">
     <bpmndi:BPMNPlane id="Plane_api" bpmnElement="Collaboration_publishing">
-      <bpmndi:BPMNShape id="DI_Participant_inputs" bpmnElement="Participant_inputs" isHorizontal="true">
-        <dc:Bounds x="40" y="20" width="530" height="60" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Participant_dmi" bpmnElement="Participant_dmi" isHorizontal="true">
-        <dc:Bounds x="40" y="144" width="860" height="450" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_Lane_publishing" bpmnElement="Lane_publishing" isHorizontal="true">
-        <dc:Bounds x="70" y="144" width="830" height="222" />
+        <dc:Bounds x="150" y="204" width="860" height="450" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Lane_request" bpmnElement="Lane_request" isHorizontal="true">
-        <dc:Bounds x="70" y="366" width="830" height="228" />
+        <dc:Bounds x="180" y="426" width="830" height="228" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_Participant_users" bpmnElement="Participant_users" isHorizontal="true">
-        <dc:Bounds x="40" y="658" width="860" height="60" />
+      <bpmndi:BPMNShape id="DI_Lane_publishing" bpmnElement="Lane_publishing" isHorizontal="true">
+        <dc:Bounds x="180" y="204" width="830" height="222" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Start_data" bpmnElement="Start_data">
-        <dc:Bounds x="182" y="191" width="36" height="36" />
+        <dc:Bounds x="292" y="251" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="155" y="235" width="90" height="30" />
+          <dc:Bounds x="265" y="295" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Task_store" bpmnElement="Task_store">
-        <dc:Bounds x="275" y="169" width="125" height="80" />
+        <dc:Bounds x="385" y="229" width="125" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Gateway_parallel" bpmnElement="Gateway_parallel">
-        <dc:Bounds x="450" y="184" width="50" height="50" />
+        <dc:Bounds x="560" y="244" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_End_available" bpmnElement="End_available">
-        <dc:Bounds x="765" y="191" width="36" height="36" />
+        <dc:Bounds x="875" y="251" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="738" y="235" width="90" height="24" />
+          <dc:Bounds x="848" y="295" width="90" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Task_delete" bpmnElement="Task_delete">
-        <dc:Bounds x="550" y="261" width="135" height="80" />
+        <dc:Bounds x="660" y="321" width="135" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_End_cleanup" bpmnElement="End_cleanup">
-        <dc:Bounds x="765" y="283" width="36" height="36" />
+        <dc:Bounds x="875" y="343" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="728" y="325" width="110" height="24" />
+          <dc:Bounds x="838" y="385" width="110" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Start_request" bpmnElement="Start_request">
-        <dc:Bounds x="182" y="428" width="36" height="36" />
+        <dc:Bounds x="292" y="488" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="95" y="432" width="74" height="30" />
+          <dc:Bounds x="205" y="492" width="74" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Gateway_limit" bpmnElement="Gateway_limit" isMarkerVisible="true">
-        <dc:Bounds x="350" y="421" width="50" height="50" />
+        <dc:Bounds x="460" y="481" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="326" y="377" width="98" height="32" />
+          <dc:Bounds x="436" y="437" width="98" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Task_lookup" bpmnElement="Task_lookup">
-        <dc:Bounds x="520" y="406" width="135" height="80" />
+        <dc:Bounds x="630" y="466" width="135" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_End_sent" bpmnElement="End_sent">
-        <dc:Bounds x="765" y="428" width="36" height="36" />
+        <dc:Bounds x="875" y="488" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="743" y="397" width="80" height="18" />
+          <dc:Bounds x="853" y="457" width="80" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_End_reject" bpmnElement="End_reject">
-        <dc:Bounds x="357" y="529" width="36" height="36" />
+        <dc:Bounds x="467" y="589" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="406" y="534" width="96" height="32" />
+          <dc:Bounds x="516" y="594" width="96" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="DI_Flow_1" bpmnElement="Flow_1">
-        <di:waypoint x="218" y="209" />
-        <di:waypoint x="275" y="209" />
+        <di:waypoint x="328" y="269" />
+        <di:waypoint x="385" y="269" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_2" bpmnElement="Flow_2">
-        <di:waypoint x="400" y="209" />
-        <di:waypoint x="450" y="209" />
+        <di:waypoint x="510" y="269" />
+        <di:waypoint x="560" y="269" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_3" bpmnElement="Flow_3">
-        <di:waypoint x="500" y="209" />
-        <di:waypoint x="765" y="209" />
+        <di:waypoint x="610" y="269" />
+        <di:waypoint x="875" y="269" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_4" bpmnElement="Flow_4">
-        <di:waypoint x="475" y="234" />
-        <di:waypoint x="475" y="301" />
-        <di:waypoint x="550" y="301" />
+        <di:waypoint x="585" y="294" />
+        <di:waypoint x="585" y="361" />
+        <di:waypoint x="660" y="361" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_5" bpmnElement="Flow_5">
-        <di:waypoint x="685" y="301" />
-        <di:waypoint x="765" y="301" />
+        <di:waypoint x="795" y="361" />
+        <di:waypoint x="875" y="361" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_6" bpmnElement="Flow_6">
-        <di:waypoint x="218" y="446" />
-        <di:waypoint x="350" y="446" />
+        <di:waypoint x="328" y="506" />
+        <di:waypoint x="460" y="506" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_7" bpmnElement="Flow_7">
-        <di:waypoint x="400" y="446" />
-        <di:waypoint x="520" y="446" />
+        <di:waypoint x="510" y="506" />
+        <di:waypoint x="630" y="506" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="443" y="422" width="24" height="16" />
+          <dc:Bounds x="553" y="482" width="24" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_8" bpmnElement="Flow_8">
-        <di:waypoint x="655" y="446" />
-        <di:waypoint x="765" y="446" />
+        <di:waypoint x="765" y="506" />
+        <di:waypoint x="875" y="506" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Flow_9" bpmnElement="Flow_9">
-        <di:waypoint x="375" y="471" />
-        <di:waypoint x="375" y="529" />
+        <di:waypoint x="485" y="531" />
+        <di:waypoint x="485" y="589" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="384" y="490" width="20" height="16" />
+          <dc:Bounds x="494" y="550" width="20" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DI_Participant_inputs" bpmnElement="Participant_inputs" isHorizontal="true">
+        <dc:Bounds x="150" y="80" width="530" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Participant_users" bpmnElement="Participant_users" isHorizontal="true">
+        <dc:Bounds x="150" y="718" width="860" height="60" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="DI_Message_Participant_inputs" bpmnElement="Message_Participant_inputs">
-        <di:waypoint x="200" y="80" />
-        <di:waypoint x="200" y="191" />
+        <di:waypoint x="310" y="140" />
+        <di:waypoint x="310" y="251" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="213" y="102" width="65" height="16" />
+          <dc:Bounds x="323" y="162" width="65" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Message_Participant_users" bpmnElement="Message_Participant_users">
-        <di:waypoint x="200" y="658" />
-        <di:waypoint x="200" y="464" />
+        <di:waypoint x="310" y="718" />
+        <di:waypoint x="310" y="524" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="210" y="610" width="62" height="20" />
+          <dc:Bounds x="320" y="670" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Message_End_sent" bpmnElement="Message_End_sent">
-        <di:waypoint x="783" y="464" />
-        <di:waypoint x="783" y="658" />
+        <di:waypoint x="893" y="524" />
+        <di:waypoint x="893" y="718" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="793" y="610" width="45" height="20" />
+          <dc:Bounds x="903" y="670" width="45" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Message_End_reject" bpmnElement="Message_End_reject">
-        <di:waypoint x="375" y="565" />
-        <di:waypoint x="375" y="658" />
+        <di:waypoint x="485" y="625" />
+        <di:waypoint x="485" y="718" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dcr:definitions xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dcr="http://tk/schema/dcr" xmlns:dcrDi="http://tk/schema/dcrDi">
+  <dcr:dcrGraph id="dcrGraph">
+    <dcr:event id="Event_1h9e5j3" role="DMI" description="Severity changed" included="true" executed="false" pending="false" enabled="true" />
+    <dcr:event id="Event_1vuxdew" role="DMI" description="Severity unchanged" included="true" executed="false" pending="false" enabled="true" />
+    <dcr:event id="Event_0ahuy1b" role="DMI" description="Draft update" included="true" executed="false" pending="false" enabled="false" />
+    <dcr:relation id="Relation_09c7ju6" type="condition" sourceRef="Event_1h9e5j3" targetRef="Event_0ahuy1b" />
+    <dcr:relation id="Relation_11wizmb" type="response" sourceRef="Event_1h9e5j3" targetRef="Event_0ahuy1b" />
+    <dcr:relation id="Relation_17bwdbg" type="exclude" sourceRef="Event_1vuxdew" targetRef="Event_0ahuy1b" />
+  </dcr:dcrGraph>
+  <dcrDi:dcrRootBoard id="RootBoard">
+    <dcrDi:dcrPlane id="Plane" boardElement="dcrGraph">
+      <dcrDi:relation id="Relation_17bwdbg_di" boardElement="Relation_17bwdbg">
+        <dcrDi:waypoint x="850" y="565" />
+        <dcrDi:waypoint x="1495" y="565" />
+        <dcrDi:waypoint x="1495" y="320" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_11wizmb_di" boardElement="Relation_11wizmb">
+        <dcrDi:waypoint x="850" y="285" />
+        <dcrDi:waypoint x="1400" y="285" />
+      </dcrDi:relation>
+      <dcrDi:relation id="Relation_09c7ju6_di" boardElement="Relation_09c7ju6">
+        <dcrDi:waypoint x="850" y="240" />
+        <dcrDi:waypoint x="1400" y="240" />
+      </dcrDi:relation>
+      <dcrDi:dcrShape id="Event_1h9e5j3_di" boardElement="Event_1h9e5j3">
+        <dc:Bounds x="660" y="200" width="190" height="120" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_1vuxdew_di" boardElement="Event_1vuxdew">
+        <dc:Bounds x="660" y="505" width="190" height="120" />
+      </dcrDi:dcrShape>
+      <dcrDi:dcrShape id="Event_0ahuy1b_di" boardElement="Event_0ahuy1b">
+        <dc:Bounds x="1400" y="200" width="190" height="120" />
+      </dcrDi:dcrShape>
+    </dcrDi:dcrPlane>
+  </dcrDi:dcrRootBoard>
+</dcr:definitions>
